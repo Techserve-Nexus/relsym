@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="77" y1="64" x2="1123" y2="869" gradientUnits="userSpaceOnUse"><stop stop-color="#182D48"/><stop offset="1" stop-color="#081827"/></linearGradient>
+    <linearGradient id="silicon" x1="334" y1="274" x2="881" y2="658" gradientUnits="userSpaceOnUse"><stop stop-color="#B0EEF0"/><stop offset=".48" stop-color="#56B3D0"/><stop offset="1" stop-color="#245E91"/></linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" fill="#D7F7F7" fill-opacity=".38"/></pattern>
+  </defs>
+  <rect width="1200" height="900" rx="38" fill="url(#bg)"/>
+  <text x="174" y="192" fill="#BCECF4" font-family="Arial,sans-serif" font-size="15" letter-spacing="4">MECHANISM-LEVEL DEVICE MODEL</text>
+  <path d="M230 298h740v88H230z" fill="#27678D" stroke="#BDEFF1" stroke-opacity=".67" stroke-width="2"/>
+  <path d="M230 386h740v99H230z" fill="url(#silicon)" stroke="#D9F8F8" stroke-opacity=".78" stroke-width="2"/>
+  <path d="M230 485h740v104H230z" fill="#17476B" stroke="#A6E5EB" stroke-opacity=".62" stroke-width="2"/>
+  <path d="M230 589h740v60H230z" fill="#15334D" stroke="#8EDAE5" stroke-opacity=".55" stroke-width="2"/>
+  <path d="M230 298h740v88H230zM230 386h740v99H230zM230 485h740v104H230z" fill="url(#dots)"/>
+  <path d="M458 270v-44h284v44M480 298v-28h240v28" stroke="#D6F6F6" stroke-width="3"/>
+  <path d="M600 222v-51m-135 51v-34m270 34v-34" stroke="#7DDFEA" stroke-width="3"/>
+  <circle cx="465" cy="180" r="8" fill="#A7E9F0"/><circle cx="600" cy="165" r="8" fill="#A7E9F0"/><circle cx="735" cy="180" r="8" fill="#A7E9F0"/>
+  <path d="M284 344h156m321 0h155m-632 185h136m365 0h136" stroke="#DEF9F8" stroke-opacity=".56" stroke-width="2"/>
+  <text x="250" y="354" fill="#EBFFFF" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">GATE</text>
+  <text x="250" y="444" fill="#102D46" font-family="Arial,sans-serif" font-size="14" letter-spacing="3">CHANNEL / AGING</text>
+  <text x="250" y="549" fill="#D9F8F7" font-family="Arial,sans-serif" font-size="14" letter-spacing="3">STRESS + RECOVERY</text>
+  <path d="M306 730h151l45-76 68 108 70-148 63 116 52-59h142" stroke="#6CE0EC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M306 752h591" stroke="#D1F3F4" stroke-opacity=".32" stroke-width="2"/>
+  <text x="343" y="805" fill="#BCECF4" font-family="Arial,sans-serif" font-size="14" letter-spacing="4">MEASURE → MODEL → PREDICT</text>
+</svg>

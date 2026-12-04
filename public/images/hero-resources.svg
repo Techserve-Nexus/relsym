@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="103" y1="81" x2="1090" y2="842" gradientUnits="userSpaceOnUse"><stop stop-color="#192E49"/><stop offset="1" stop-color="#091827"/></linearGradient>
+    <linearGradient id="paper" x1="388" y1="180" x2="875" y2="742" gradientUnits="userSpaceOnUse"><stop stop-color="#F6FCFB"/><stop offset="1" stop-color="#D9EDF0"/></linearGradient>
+    <linearGradient id="line" x1="482" y1="565" x2="786" y2="373" gradientUnits="userSpaceOnUse"><stop stop-color="#0070C0"/><stop offset="1" stop-color="#51C6DA"/></linearGradient>
+  </defs>
+  <rect width="1200" height="900" rx="38" fill="url(#bg)"/>
+  <circle cx="590" cy="451" r="342" fill="#57C7D8" fill-opacity=".06"/>
+  <rect x="358" y="146" width="484" height="592" rx="22" transform="rotate(-4 358 146)" fill="#8FDCE6" fill-opacity=".14"/>
+  <rect x="386" y="150" width="476" height="590" rx="22" fill="url(#paper)"/>
+  <path d="M444 222h356" stroke="#78BED2" stroke-width="2"/>
+  <text x="444" y="202" fill="#1D6386" font-family="Arial,sans-serif" font-size="13" letter-spacing="4">RELIABILITY / FIELD NOTES</text>
+  <text x="444" y="285" fill="#102A43" font-family="Arial,sans-serif" font-size="28" font-weight="700">Beyond blanket</text>
+  <text x="444" y="323" fill="#102A43" font-family="Arial,sans-serif" font-size="28" font-weight="700">guardbanding</text>
+  <text x="444" y="358" fill="#466279" font-family="Arial,sans-serif" font-size="15">From operating history to better decisions</text>
+  <path d="M448 609V418m0 191h355" stroke="#8AA4B6" stroke-width="2"/>
+  <path d="m475 574 57-40 58 16 61-89 58 17 58-68 57 16" stroke="url(#line)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m475 574 57-40 58 16 61-89 58 17 58-68 57 16v183H475V574Z" fill="#4ABDD3" fill-opacity=".12"/>
+  <g fill="#fff" stroke="#168AB2" stroke-width="3"><circle cx="475" cy="574" r="6"/><circle cx="532" cy="534" r="6"/><circle cx="590" cy="550" r="6"/><circle cx="651" cy="461" r="6"/><circle cx="709" cy="478" r="6"/><circle cx="767" cy="410" r="6"/><circle cx="824" cy="426" r="6"/></g>
+  <path d="M464 661h215m-215 24h292" stroke="#91ADB9" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="923" cy="280" r="61" stroke="#7BDCE9" stroke-opacity=".6" stroke-width="2"/>
+  <path d="M887 281h72m-36-36v72m-25-61 50 50m0-50-50 50" stroke="#C6F2F4" stroke-opacity=".75" stroke-width="2"/>
+  <path d="M265 637h77m-77 24h126m-126 24h93" stroke="#8CDCE7" stroke-opacity=".54" stroke-width="2"/>
+  <text x="264" y="612" fill="#BCECF4" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">DATA / CONTEXT / INSIGHT</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="110" y1="69" x2="1069" y2="840" gradientUnits="userSpaceOnUse"><stop stop-color="#172B43"/><stop offset="1" stop-color="#091827"/></linearGradient>
+    <linearGradient id="layer" x1="320" y1="345" x2="860" y2="639" gradientUnits="userSpaceOnUse"><stop stop-color="#A8E9EB"/><stop offset=".54" stop-color="#559BC3"/><stop offset="1" stop-color="#255E90"/></linearGradient>
+    <pattern id="mesh" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" stroke="#D9F9FA" stroke-opacity=".18"/></pattern>
+  </defs>
+  <rect width="1200" height="900" rx="38" fill="url(#bg)"/>
+  <path d="M167 234h866M167 665h866" stroke="#92DDE9" stroke-opacity=".4" stroke-width="2"/>
+  <text x="171" y="207" fill="#BCECF4" font-family="Arial,sans-serif" font-size="15" letter-spacing="4">DEVICE / TECHNOLOGY</text>
+  <text x="795" y="704" fill="#BCECF4" font-family="Arial,sans-serif" font-size="15" letter-spacing="4">CIRCUIT / DECISION</text>
+  <path d="m250 328 348-105 353 105-353 108-348-108Z" fill="#183E5A" stroke="#A9E8EE" stroke-opacity=".7" stroke-width="2"/>
+  <path d="m250 328 348 108v170L250 495V328Z" fill="#1B5174" stroke="#A9E8EE" stroke-opacity=".55" stroke-width="2"/>
+  <path d="m598 436 353-108v167L598 606V436Z" fill="#14344F" stroke="#A9E8EE" stroke-opacity=".55" stroke-width="2"/>
+  <path d="m250 495 348 111 353-111v65L598 676 250 560v-65Z" fill="url(#layer)" fill-opacity=".8" stroke="#C7F4F4" stroke-opacity=".6"/>
+  <path d="m250 495 348 111 353-111v65L598 676 250 560v-65Z" fill="url(#mesh)"/>
+  <path d="m328 342 270-81 276 82-276 86-270-87Z" fill="#2976A5" fill-opacity=".6" stroke="#D4F6F5" stroke-opacity=".48"/>
+  <path d="m407 343 191-58 194 58-194 60-191-60Z" fill="#58B8CC" fill-opacity=".42" stroke="#D9FAF8" stroke-opacity=".72"/>
+  <path d="m483 343 115-35 119 35-119 37-115-37Z" fill="#A3E5E5" fill-opacity=".66"/>
+  <path d="m598 400v196m-190-255v63m380-63v63" stroke="#F0FFFF" stroke-opacity=".72" stroke-width="3"/>
+  <path d="M193 478h82m627 0h105" stroke="#72D6E9" stroke-width="3"/>
+  <circle cx="190" cy="478" r="8" fill="#8CE2EF"/><circle cx="1009" cy="478" r="8" fill="#8CE2EF"/>
+  <path d="m383 751 215-70 216 70-216 72-215-72Z" fill="#123450" stroke="#92DDE9" stroke-opacity=".7" stroke-width="2"/>
+  <path d="M497 751h202m-101-33v66m-67-49 134 34m-134 0 134-34" stroke="#95E1ED" stroke-opacity=".66" stroke-width="2"/>
+  <text x="439" y="819" fill="#BCECF4" font-family="Arial,sans-serif" font-size="14" letter-spacing="4">TCAD → CARAT → PPAR</text>
+</svg>

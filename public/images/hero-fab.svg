@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="83" y1="75" x2="1097" y2="848" gradientUnits="userSpaceOnUse"><stop stop-color="#122D47"/><stop offset="1" stop-color="#071725"/></linearGradient>
+    <linearGradient id="wafer" x1="285" y1="218" x2="821" y2="754" gradientUnits="userSpaceOnUse"><stop stop-color="#A7E9F1"/><stop offset=".48" stop-color="#4BAAD0"/><stop offset="1" stop-color="#2174A6"/></linearGradient>
+    <linearGradient id="glow" x1="370" y1="300" x2="806" y2="772" gradientUnits="userSpaceOnUse"><stop stop-color="#E9FFFF" stop-opacity=".85"/><stop offset="1" stop-color="#7DDFF1" stop-opacity="0"/></linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" stroke="#B2E8F2" stroke-opacity=".16"/></pattern>
+  </defs>
+  <rect width="1200" height="900" rx="38" fill="url(#bg)"/>
+  <circle cx="602" cy="447" r="345" fill="#087BB4" opacity=".14"/>
+  <circle cx="602" cy="447" r="286" stroke="#9BE4EF" stroke-opacity=".25"/>
+  <circle cx="602" cy="447" r="248" stroke="#9BE4EF" stroke-opacity=".22" stroke-dasharray="3 12"/>
+  <path d="M339 531a286 286 0 0 1 526-168" stroke="#77DDF0" stroke-width="2"/>
+  <path d="M858 367l11-3-2 12" stroke="#77DDF0" stroke-width="2"/>
+  <path d="M370 596a286 286 0 0 0 475-11" stroke="#77DDF0" stroke-opacity=".7" stroke-width="2"/>
+  <path d="M392 447c0-116 94-210 210-210s210 94 210 210-94 210-210 210-210-94-210-210Z" fill="url(#wafer)" stroke="#D8F7F9" stroke-opacity=".78" stroke-width="3"/>
+  <path d="M602 237v420M392 447h420M454 299l296 296m0-296L454 595" stroke="#DDFBFC" stroke-opacity=".43" stroke-width="2"/>
+  <path d="M392 447c0-116 94-210 210-210s210 94 210 210-94 210-210 210-210-94-210-210Z" fill="url(#grid)"/>
+  <circle cx="602" cy="447" r="145" stroke="url(#glow)" stroke-width="2"/>
+  <circle cx="602" cy="447" r="92" stroke="#E8FFFF" stroke-opacity=".66" stroke-width="2"/>
+  <circle cx="602" cy="447" r="42" fill="#D6F9FF" fill-opacity=".72"/>
+  <path d="M602 237v34m0 352v34M392 447h34m352 0h34" stroke="#F0FFFF" stroke-width="5" stroke-linecap="round"/>
+  <g fill="#F0FFFF"><circle cx="602" cy="303" r="4"/><circle cx="746" cy="447" r="4"/><circle cx="602" cy="591" r="4"/><circle cx="458" cy="447" r="4"/></g>
+  <path d="M163 718h245m-245 24h161" stroke="#A8D9E7" stroke-opacity=".4" stroke-width="2"/>
+  <text x="164" y="696" fill="#BCECF4" font-family="Arial,sans-serif" font-size="16" letter-spacing="4">WAFER / PROCESS</text>
+  <text x="912" y="276" fill="#BCECF4" font-family="Arial,sans-serif" font-size="14" letter-spacing="3">RELIABILITY</text>
+  <path d="M907 294h136" stroke="#70D4E9" stroke-opacity=".65"/>
+  <circle cx="1019" cy="584" r="58" stroke="#72D6E8" stroke-opacity=".55"/>
+  <path d="M980 584h78m-39-39v78m-26-52 52 52m0-52-52 52" stroke="#A9E8F1" stroke-opacity=".65"/>
+</svg>
