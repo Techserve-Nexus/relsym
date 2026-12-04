@@ -1,35 +1,26 @@
 import Link from 'next/link';
-import { SITE } from '@/lib/site';
+import { NAV, SITE } from '@/lib/site';
 
 export default function Footer() {
   return (
-    <footer>
-      <div className="wrap footer">
-        <div>
-          <img className="logo" src="/brand/logo.png" width="170" height="78" alt="RelSym" />
-          <p>
-            Physics-based reliability intelligence.<br />
-            {SITE.address.slice(1).join(' · ')} · Global semiconductor markets
-          </p>
+    <footer className="site-footer">
+      <div className="wrap site-footer-inner">
+        <div className="site-footer-brand">
+          <Link href="/" aria-label="RelSym home">
+            <img className="logo" src="/brand/logo.png" width="170" height="78" alt="RelSym" />
+          </Link>
+          <p>{SITE.tagline}</p>
+          <p>Semiconductor CMOS Technology and Design</p>
         </div>
-        <div>
-          <b>Solutions</b>
-          <Link href="/fabs">Fabs</Link>
-          <Link href="/fabless">Fabless</Link>
-          <Link href="/dtco">DTCO</Link>
-        </div>
-        <div>
-          <b>Company</b>
-          <Link href="/technology">Technology</Link>
-          <Link href="/resources">Resources</Link>
-          <Link href="/about">About</Link>
-          <Link href="/about#contact">Contact</Link>
+        <nav className="site-footer-nav" aria-label="Footer navigation">
+          {NAV.map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}
+        </nav>
+        <div className="site-footer-contact">
+          <span>CONTACT US</span>
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          <Link href="/about#contact">Contact</Link>
+          <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">Relsym on LinkedIn ↗</a>
         </div>
-      </div>
-      <div className="wrap fine">
-        <span>© {new Date().getFullYear()} RelSym. All rights reserved.</span>
-        <span>Powered by <a href="https://techservenexus.com/" target="_blank" rel="noopener noreferrer">Techserve Nexus</a></span>
       </div>
     </footer>
   );

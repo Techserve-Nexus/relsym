@@ -1,9 +1,29 @@
-import SolutionPage from '@/components/SolutionPage';
-import { SOLUTIONS } from '@/lib/solutions';
+import Chapters from '@/components/Chapters';
+import DtcoSections from '@/components/DtcoSections';
+import PageBanner from '@/components/PageBanner';
 import chapters from '@/lib/chapters.json';
 
-export const metadata = { title: 'DTCO Solutions', description: 'Bring reliability into design technology co-optimization: evaluate PPAR before silicon.' };
+export const metadata = { title: 'DTCO' };
 
 export default function Page() {
-  return <SolutionPage data={SOLUTIONS.dtco} chapters={chapters.dtco} />;
+  return (
+    <Chapters
+      items={chapters.dtco}
+      customSections={{
+        s25: DtcoSections,
+        s26: DtcoSections,
+        s27: DtcoSections,
+        s28: DtcoSections,
+        s30: DtcoSections,
+      }}
+      banner={
+        <PageBanner
+          eyebrow="DESIGN TECHNOLOGY CO-OPTIMIZATION"
+          title="DTCO"
+          text="Design Technology Co-Optimization still adds reliability only after silicon."
+          variant="dtco"
+        />
+      }
+    />
+  );
 }

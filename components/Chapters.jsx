@@ -1,34 +1,104 @@
+import { Fragment } from 'react';
+import FabComparison from '@/components/FabComparison';
+import FabWorkflowSections from '@/components/FabWorkflowSections';
+
 const clean = (t) => t.replace(/&amp;/g, '&');
 
-// Renders the deck slides (content from the supplied PPT) as numbered chapters
-// with a sticky in-page index, exactly as in relsym-preview.html.
-export default function Chapters({ items, label = 'IN THIS SECTION', collapsible = false }) {
+const SECTION_VISUALS = {
+  s18: {
+    label: 'DESIGN RELIABILITY WORKFLOW',
+    title: 'From foundry data to workload-aware signoff',
+    description: 'Add circuit-aging insight to familiar PDK and EDA workflows.',
+    steps: [
+      ['Foundry inputs', 'PDK and calibrated device-aging data'],
+      ['Aging foundation', 'Physics-based device models'],
+      ['Circuit analysis', 'CARAT with SPICE or gate-level designs'],
+      ['Design insight', 'Mission-profile impact and targeted signoff'],
+    ],
+  },
+  s20: {
+    label: 'MISSION-PROFILE FLOW',
+    title: 'Model how the product actually operates',
+    description: 'Preserve stress history and recovery instead of replacing activity with one average.',
+    steps: [
+      ['Workload profile', 'Activity, voltage and temperature over time'],
+      ['Stress history', 'Capture changing conditions and recovery'],
+      ['CARAT simulation', 'Apply calibrated device-aging models'],
+      ['Aged performance', 'Assess circuit impact for the real mission'],
+    ],
+  },
+  s26: {
+    label: 'PRE-SILICON RELIABILITY',
+    title: 'Move the reliability decision earlier',
+    description: 'Use the technology data available before the first wafer to make reliability visible.',
+    steps: [
+      ['Technology pathfinding', 'Compare open process and device choices'],
+      ['Early data', 'TCAD and short-loop measurements'],
+      ['Aging-aware models', 'Project reliability for each option'],
+      ['Pre-silicon decision', 'Include reliability in technology selection'],
+    ],
+  },
+  s28: {
+    label: 'DTCO DECISION FLOW',
+    title: 'Extend the PPA loop to PPAR before silicon',
+    description: 'Keep the existing design-technology loop and make reliability another measurable axis.',
+    steps: [
+      ['Technology options', 'TCAD and fresh-device models'],
+      ['Aging analysis', 'Evaluate calibrated aging by option'],
+      ['Circuit simulation', 'Run relevant SPICE and STA scenarios'],
+      ['PPAR comparison', 'Choose with aged performance in view'],
+    ],
+  },
+};
+
+function ProcessVisual({ visual }) {
   return (
-    <div className="technical wrap">
-      <aside className="index" aria-label="Page sections">
-        <span className="eyebrow">{label}</span>
-        {items.map((c) => (
-          <a key={c.id} href={`#${c.id}`}>{clean(c.title)}</a>
-        ))}
-      </aside>
-      <div className="chapters">
-        {items.map((c) => (
-          collapsible ? (
-            <details key={c.id} className={`chapter chapter-${c.n} chapter-collapsible`} id={c.id}>
-              <summary className="chapter-summary">
-                <span>
-                  <span className="eyebrow">{String(c.n).padStart(2, '0')} / ENGINEERING</span>
-                  <strong>{clean(c.title)}</strong>
-                  <span className="chapter-summary-text">{c.summary}</span>
-                </span>
-              </summary>
-              <div className="chapter-body" dangerouslySetInnerHTML={{ __html: c.html }} />
-            </details>
-          ) : (
-            <section key={c.id} className={`chapter chapter-${c.n}`} id={c.id} dangerouslySetInnerHTML={{ __html: c.html }} />
-          )
-        ))}
+    <aside className="web-visual-card" aria-label={visual.label}>
+      <div className="web-visual-heading">
+        <span className="eyebrow">{visual.label}</span>
+        <h3>{visual.title}</h3>
+        <p>{visual.description}</p>
       </div>
-    </div>
+      <ol className="web-visual-steps">
+        {visual.steps.map(([title, detail], index) => (
+          <li className="web-visual-step" key={title}>
+            <span className="web-visual-number">{String(index + 1).padStart(2, '0')}</span>
+            <strong>{title}</strong>
+            <span>{detail}</span>
+          </li>
+        ))}
+      </ol>
+    </aside>
+  );
+}
+
+export default function Chapters({ items, banner, customSections = {} }) {
+  return (
+    <>
+      {banner}
+      <div className="web-page wrap">
+        {items.map((c) => {
+          const CustomSection = customSections[c.id];
+          return (
+            <Fragment key={c.id}>
+              {c.id === 's8' ? (
+                <FabComparison />
+              ) : /^s(9|10|11|12|13|14)$/.test(c.id) ? (
+                <FabWorkflowSections id={c.id} />
+              ) : CustomSection ? (
+                <CustomSection id={c.id} />
+              ) : (
+                <section
+                  className={`web-section chapter-${c.n}`}
+                  id={c.id}
+                  dangerouslySetInnerHTML={{ __html: c.html }}
+                />
+              )}
+              {SECTION_VISUALS[c.id] && !CustomSection ? <ProcessVisual visual={SECTION_VISUALS[c.id]} /> : null}
+            </Fragment>
+          );
+        })}
+      </div>
+    </>
   );
 }
