@@ -91,6 +91,7 @@ export default function About() {
           <div className="team-statement">
             <span className="eyebrow">PRODUCT &amp; APPLICATION TEAM</span>
             <p>Cross-functional product development, application development, validation, UI/UX and customer support, built around the licensed IIT Bombay technology.</p>
+            <img className="team-statement-logo" src="/brand/logo.png" width="300" height="150" alt="RelSym — Reliable Platform for Reliability Simulation" />
           </div>
           <div className="contact-block" id="contact">
             <span className="eyebrow">CONTACT US</span>

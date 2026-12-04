@@ -1,3 +1,5 @@
+import ReliabilityIcon from '@/components/ReliabilityIcon';
+
 function SectionFrame({ id, number, title, lead, description, children, className = '' }) {
   return (
     <section className={`web-section fabless-section ${className}`} id={id} aria-labelledby={`${id}-title`}>
@@ -7,6 +9,75 @@ function SectionFrame({ id, number, title, lead, description, children, classNam
       {description ? <p className="fabless-description">{description}</p> : null}
       {children}
     </section>
+  );
+}
+
+function FablessNeeds() {
+  const needs = [
+    ['trend', 'Workload-aware aging', 'Predict aging from the product’s real mission profile rather than fixed or averaged conditions.'],
+    ['atom', 'Device-to-circuit physics', 'Carry calibrated BTI, Hot Carrier and off-state degradation from transistor behavior into circuit impact.'],
+    ['flow', 'Design-flow compatibility', 'Work with foundry PDK data, SPICE netlists, existing EDA flows and customer mission profiles.'],
+    ['search', 'Targeted signoff insight', 'Identify which blocks, paths and operating profiles truly drive aging risk instead of applying blanket margins.'],
+  ];
+
+  return (
+    <SectionFrame
+      className="fabless-needs"
+      id="s16"
+      lead="Workload-aware, physics-based aging that fits existing design flows"
+      number="16"
+      title="What Fabless Design Teams Need"
+    >
+      <div className="fabless-needs-grid">
+        {needs.map(([icon, title, detail]) => (
+          <article key={title}>
+            <div className="fabless-needs-heading">
+              <span className="fabless-needs-icon"><ReliabilityIcon name={icon} /></span>
+              <h3>{title}</h3>
+            </div>
+            <p>{detail}</p>
+          </article>
+        ))}
+      </div>
+      <p className="fabless-needs-note">
+        Relsym is designed to add reliability intelligence to existing design flows, not replace the customer’s EDA stack.
+      </p>
+    </SectionFrame>
+  );
+}
+
+function FablessSummary() {
+  const stages = [
+    ['atom', 'Model', 'Calibrated device-aging physics'],
+    ['trend', 'Analyze', 'Mission-profile-aware circuit aging'],
+    ['tools', 'Act', 'Target guardband, ECO and DFR where risk is highest'],
+  ];
+
+  return (
+    <SectionFrame
+      className="fabless-summary"
+      id="s24"
+      lead="Reliability analysis that follows the way the chip actually operates"
+      number="24"
+      title="Summary"
+    >
+      <div className="fabless-summary-callout">
+        <span className="fabless-needs-icon"><ReliabilityIcon name="trend" /></span>
+        <strong>Physics-based aging + real activity history can turn reliability from a blanket design margin into a targeted engineering decision.</strong>
+      </div>
+      <div className="fabless-summary-flow">
+        {stages.map(([icon, title, detail], index) => (
+          <article className={index === 2 ? 'is-action' : ''} key={title}>
+            <span className="fabless-summary-icon"><ReliabilityIcon name={icon} /></span>
+            <h3>{title}</h3>
+            <p>{detail}</p>
+          </article>
+        ))}
+      </div>
+      <p className="fabless-summary-outcome">
+        More realistic aging prediction <span aria-hidden="true">•</span> Better PPA decisions <span aria-hidden="true">•</span> Lower field-reliability risk
+      </p>
+    </SectionFrame>
   );
 }
 
@@ -419,12 +490,14 @@ function FunctionalTimingUseCase() {
 export default function FablessSections({ id }) {
   const sections = {
     s15: MarginProblem,
+    s16: FablessNeeds,
     s17: DesignPlatform,
     s18: SignoffFlow,
     s19: ValueProposition,
     s20: MissionProfileUseCase,
     s21: CustomMsUseCase,
     s22: FunctionalTimingUseCase,
+    s24: FablessSummary,
   };
   const Section = sections[id];
   return Section ? <Section /> : null;

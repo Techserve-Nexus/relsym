@@ -11,12 +11,14 @@ export default function Page() {
       items={chapters.fabless}
       customSections={{
         s15: FablessSections,
+        s16: FablessSections,
         s17: FablessSections,
         s18: FablessSections,
         s19: FablessSections,
         s20: FablessSections,
         s21: FablessSections,
         s22: FablessSections,
+        s24: FablessSections,
       }}
       banner={
         <PageBanner

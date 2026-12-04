@@ -1,3 +1,5 @@
+import ReliabilityIcon from '@/components/ReliabilityIcon';
+
 function SectionFrame({ id, number, title, lead, description, children, className = '' }) {
   return (
     <section className={`web-section fab-workflow-section ${className}`} id={id} aria-labelledby={`${id}-title`}>
@@ -7,6 +9,44 @@ function SectionFrame({ id, number, title, lead, description, children, classNam
       {description ? <p className="fab-workflow-description">{description}</p> : null}
       {children}
     </section>
+  );
+}
+
+function ReliabilityBottleneckSection() {
+  const challenges = [
+    ['layers', 'More complex degradation', 'Multiple physical mechanisms overlap; measured shifts can hide the true root cause.'],
+    ['clock', 'Slower learning cycles', 'Long stress tests and repeated process splits make reliability feedback expensive and time-consuming.'],
+    ['alert', 'Higher business risk', 'Over-conservative margins waste PPA; under-estimation increases qualification and field-failure risk.'],
+  ];
+
+  return (
+    <SectionFrame
+      className="fab-reliability-bottleneck"
+      description="Advanced nodes, higher power density and more aggressive operating profiles make traditional guardbanding increasingly costly."
+      id="s7"
+      lead="Reliability is becoming a process-development bottleneck"
+      number="07"
+      title="Development Bottleneck for Fab Reliability"
+    >
+      <div className="fab-bottleneck-cards">
+        {challenges.map(([icon, title, detail]) => (
+          <article key={title}>
+            <div className="fab-bottleneck-heading">
+              <span className="fab-bottleneck-icon"><ReliabilityIcon name={icon} /></span>
+              <h3>{title}</h3>
+            </div>
+            <p>{detail}</p>
+          </article>
+        ))}
+      </div>
+      <div className="fab-bottleneck-question">
+        <span className="fab-bottleneck-icon"><ReliabilityIcon name="search" /></span>
+        <div>
+          <strong>The core fab question</strong>
+          <p>How do we learn faster from reliability data, and connect observed degradation back to the process decisions that caused it?</p>
+        </div>
+      </div>
+    </SectionFrame>
   );
 }
 
@@ -328,6 +368,7 @@ function SummarySection() {
 }
 
 const SECTIONS = {
+  s7: ReliabilityBottleneckSection,
   s9: PlatformSection,
   s10: PathfindingSection,
   s11: ProcessLearningSection,

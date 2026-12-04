@@ -1,4 +1,5 @@
 import Chapters from '@/components/Chapters';
+import FabWorkflowSections from '@/components/FabWorkflowSections';
 import PageBanner from '@/components/PageBanner';
 import chapters from '@/lib/chapters.json';
 
@@ -8,6 +9,7 @@ export default function Page() {
   return (
     <Chapters
       items={chapters.fabs}
+      customSections={{ s7: FabWorkflowSections }}
       banner={
         <PageBanner
           eyebrow="FAB SOLUTIONS"
