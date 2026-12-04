@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # RelSym website (Next.js, Vercel-ready)
 
 Next.js 14 (App Router, plain JavaScript, no UI libraries). Visual system, palette, layout and templates are taken from `relsym-preview.html`; all copy comes from `Relsym_Website.pptx`, `Relsym_Website_Content_Brief.docx` and `RelSym_Website_Structure_Content_Outline.docx`.
@@ -60,3 +61,7 @@ In Vercel choose **Add New → Project → Import** the repository. Framework (N
 - Company LinkedIn URL (`linkedin.com/company/144796099`) — flagged as unverified in the brief.
 - Management team / Board bios and investor names (outline mentions them; no content supplied).
 - Publication abstracts/links and technical-note content.
+=======
+# relsym
+Relsym website deployed
+>>>>>>> 6072de7370a2c5345cce600790742f68a8afd4f5
