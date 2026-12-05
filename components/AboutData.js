@@ -4,6 +4,8 @@ export const ADVISORS = [
   { name: 'Vijay Parmar', country: 'USA', bg: 'Ex-Intel, AMD', img: '/team/vijay.jpg', href: 'https://www.linkedin.com/in/vijay-parmar-b38329/', handle: 'linkedin.com/in/vijay-parmar-b38329' },
   { name: 'Victor Moroz', country: 'USA', bg: 'Ex-Synopsys', img: '/team/victor.png', href: 'https://www.linkedin.com/in/victor-moroz-4b854326/', handle: 'linkedin.com/in/victor-moroz-4b854326' },
   { name: 'Som Pal Choudhury', country: 'IND', bg: 'Ex-Cadence, ADI', img: '/team/som.jpg', href: 'https://www.linkedin.com/in/somshubhro/', handle: 'linkedin.com/in/somshubhro' },
+  { name: 'Sahana Mukherjee', country: 'IND', bg: 'Chief Operating Officer, leading finance, compliance, human resources and legal operations.', img: '/team/muk.png', href: 'https://www.linkedin.com/in/somshubhro/', handle: 'linkedin.com/in/somshubhro' },
+
 ];
 
 export const FACTS = [
@@ -19,5 +21,5 @@ export const TIMELINE = [
   ['PhD, IIT Bombay', '1999'],
   ['Bell Labs, USA', '2000–2001'],
   ['Faculty, EE, IIT Bombay', '2002–present'],
-  ['Relsym founded', 'October 2025'],
+  ['RELSYM founded', 'October 2025'],
 ];

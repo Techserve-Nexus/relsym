@@ -1,18 +1,10 @@
-const AT_A_GLANCE = [
-  ['Incorporated', 'October 2025'],
-  ['Incubated', 'IIT Bombay (Mumbai, India)'],
-  ['Exclusive licensing rights', 'From IIT Bombay'],
-  ['25+ years of R&D', 'Mahapatra group, EE, IIT Bombay'],
-  ['Results validated', 'Published with leading industrial partners'],
-  ['Industry engagement', 'Foundry, Fabless, IDM, EDA, Fab-Tool'],
-  ['Venture funded', 'Indian VC funds'],
-];
+import Link from 'next/link';
 
 const PPAR = [
-  { letter: 'P', name: 'Power', definition: 'How much it consumes to execute a task', direction: '▼ Lower is better' },
-  { letter: 'P', name: 'Performance', definition: 'How fast it can execute a task', direction: '▲ Higher is better' },
-  { letter: 'A', name: 'Area', definition: 'Chip size, cost and yield', direction: '▼ Size & cost   ▲ Yield' },
-  { letter: 'R', name: 'Reliability', definition: 'How long it can perform before failing', direction: '▲ Longer is better' },
+  { letter: 'P', icon: '⚡', name: 'Power', definition: 'How much it consumes to execute a task', direction: '▼ Lower is better' },
+  { letter: 'P', icon: '↗', name: 'Performance', definition: 'How fast it can execute a task', direction: '▲ Higher is better' },
+  { letter: 'A', icon: '▦', name: 'Area', definition: 'Chip size, cost and yield', direction: '▼ Size & cost   ▲ Yield' },
+  { letter: 'R', icon: '!', name: 'Reliability', definition: 'How long it can perform before failing', direction: '▲ Longer is better' },
 ];
 
 const TECHNOLOGY_TOOLS = [
@@ -76,10 +68,10 @@ const ADVANTAGES = [
   },
 ];
 
-function SlideHeading({ number, eyebrow, title }) {
+function SlideHeading({ eyebrow, title }) {
   return (
     <div className="slide-heading">
-      <span className="eyebrow">{number} / {eyebrow}</span>
+      <span className="eyebrow">{eyebrow}</span>
       <h2>{title}</h2>
     </div>
   );
@@ -135,39 +127,89 @@ export default function HomeSlides() {
     <div className="home-slides">
       <section className="home-title-slide">
         <div className="wrap home-title-layout">
-          <div>
+          <div className="home-title-copy">
             <span className="home-tagline">Reliable Platform for Reliability Simulation™</span>
             <h1>Multi-Scale Reliability Simulation Platform</h1>
             <p>Semiconductor CMOS Technology and Design</p>
+            <div className="home-title-actions">
+              <Link className="button" href="#market-solutions">Explore solutions <span aria-hidden="true">↗</span></Link>
+              <Link className="home-hero-secondary" href="#problem-definition">See the challenge <span aria-hidden="true">↓</span></Link>
+            </div>
           </div>
-          <div className="silicon-mark" aria-hidden="true">
-            <div className="silicon-ring"><div className="silicon-core" /></div>
-            <span>CMOS</span>
+          <figure className="home-hero-photo">
+            <img
+              src="/images/circuit-board.jpg"
+              width="1400"
+              height="933"
+              alt="Close-up of a semiconductor chip mounted on a circuit board."
+            />
+            <span className="home-photo-label"><i aria-hidden="true" /> DEVICE PHYSICS × CIRCUIT AGING</span>
+            <figcaption>
+              <span>RELIABILITY, BUILT INTO THE DESIGN</span>
+              <strong>From transistor to system.</strong>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section className="home-slide company-overview wrap">
+        <SlideHeading eyebrow="COMPANY OVERVIEW" title="Predicting Chip Aging Before It Causes Failures" />
+        <p className="company-overview-lead">
+          Two forces are reshaping semiconductor design. The Artificial Intelligence (AI) boom demands faster, more energy-efficient computing, while vehicles are becoming computers on wheels, with chips that must work flawlessly for well over a decade in harsh conditions. Yet the billions of transistors inside every chip age under heat and electrical stress, which can degrade performance and trigger failures years after deployment.
+        </p>
+        <aside className="overview-question">
+          <span>THE QUESTION BEHIND RELSYM</span>
+          <strong>What if engineers could predict these weaknesses before they become failures, and unlock more performance while using less power?</strong>
+        </aside>
+        <div className="company-overview-copy">
+          <p>
+            RELSYM Solutions Pvt. Ltd. was co-founded by Prof. Souvik Mahapatra and Sahana Mukherjee. Spun out of Prof. Mahapatra’s research at the Indian Institute of Technology (IIT) Bombay and incubated at the Society for Innovation and Entrepreneurship (SINE), IIT Bombay, the company translates more than 25 years of research into software that analyzes transistor aging and identifies emerging reliability risks.
+          </p>
+          <p>
+            Chips need safety margins large enough to operate reliably over their lifetime, but not so large that performance is held back. Over-conservative designs leave computing power untapped; aggressive designs risk early degradation. AI chips push margins down to save power, while automotive chips push them up to guarantee safety over a long life. Both need margins set by physics, not guesswork. More accurate margins can also reduce power consumption across energy-hungry AI data centers.
+          </p>
+        </div>
+        <div className="overview-markets" id="market-solutions">
+          <h3>RELSYM’s physics-based engine serves the whole industry</h3>
+          <div className="overview-market-grid">
+            <Link href="/fabs" className="overview-market-card">
+              <span className="overview-market-copy">
+                <strong>FABS</strong>
+                <span>Deeper insight into degradation mechanisms for process qualification.</span>
+                <b>Explore Fabs <i aria-hidden="true">↗</i></b>
+              </span>
+            </Link>
+            <Link href="/fabless" className="overview-market-card">
+              <span className="overview-market-copy">
+                <strong>FABLESS</strong>
+                <span>Workload-aware aging analysis for design teams.</span>
+                <b>Explore Fabless <i aria-hidden="true">↗</i></b>
+              </span>
+            </Link>
+            <Link href="/dtco" className="overview-market-card">
+              <span className="overview-market-copy">
+                <strong>DTCO</strong>
+                <span>Reliability brought into Design Technology Co-Optimization before silicon.</span>
+                <b>Explore DTCO <i aria-hidden="true">↗</i></b>
+              </span>
+            </Link>
           </div>
         </div>
       </section>
 
-      <section className="home-slide wrap at-a-glance">
-        <SlideHeading number="01" eyebrow="AT A GLANCE" title="RelSym" />
-        <div className="glance-grid">
-          {AT_A_GLANCE.map(([label, detail], index) => (
-            <article className={`glance-item glance-${index + 1}`} key={label}>
-              <span>{label}</span>
-              <strong>{detail}</strong>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="home-slide problem-slide">
+      <section className="home-slide problem-slide" id="problem-definition">
         <div className="wrap">
-          <SlideHeading number="02" eyebrow="PROBLEM DEFINITION" title="Requirements of a CMOS chip" />
+          <SlideHeading eyebrow="THE CHALLENGE" title="Problem Definition" />
+          <p className="problem-intro">
+            Every chip is judged on Power, Performance, Area and Reliability. As node gains shrink and AI / High-Performance Computing (HPC) pushes chips harder, treating reliability as an afterthought—covered by blanket guardbands—costs customers more in lost PPA and field-failure risk.
+          </p>
+          <h3 className="problem-requirements-title">Requirements of a Complementary Metal-Oxide-Semiconductor (CMOS) chip</h3>
           <div className="ppar-grid">
             {PPAR.map((item) => (
               <article className={`ppar-item ppar-${item.name.toLowerCase()}`} key={item.name}>
-                <span className="ppar-letter">{item.letter}</span>
+                <span className="ppar-letter" aria-hidden="true">{item.icon}</span>
                 <div>
-                  <h3>{item.name}</h3>
+                  <h3>{item.name} <span>({item.letter})</span></h3>
                   <p>{item.definition}</p>
                   <strong>{item.direction}</strong>
                 </div>
@@ -175,39 +217,49 @@ export default function HomeSlides() {
             ))}
           </div>
           <div className="problem-flow">
-            <article>
-              <span className="mini-label">WHAT’S CHANGING</span>
-              <h3>Advanced nodes</h3>
-              <p>Shrinking performance / power gains</p>
-              <p>Rising wafer price</p>
-            </article>
-            <article>
-              <span className="mini-label">WHAT’S CHANGING</span>
-              <h3>AI / HPC demand</h3>
-              <p>Reverse supply-voltage scaling</p>
-              <p>Thermal issues</p>
-            </article>
+            <h3 className="problem-flow-heading">What’s changing</h3>
+            <div className="problem-change-grid">
+              <article>
+                <span className="problem-flow-icon" aria-hidden="true">↗</span>
+                <div>
+                  <h4>Advanced nodes</h4>
+                  <ul><li>Shrinking performance / power gains</li><li>Rising wafer price</li></ul>
+                </div>
+              </article>
+              <article>
+                <span className="problem-flow-icon" aria-hidden="true">▤</span>
+                <div>
+                  <h4>AI / HPC demand</h4>
+                  <ul><li>Reverse supply-voltage scaling</li><li>Thermal issues</li></ul>
+                </div>
+              </article>
+            </div>
+            <span className="problem-flow-arrow" aria-hidden="true">▼</span>
             <article className="problem-traditional">
               <span className="mini-label">TRADITIONAL APPROACH</span>
               <h3>Optimize for PPA</h3>
-              <p>Reliability is an afterthought, managed by guardbands</p>
+              <p>Reliability is an afterthought, managed by guardbands.</p>
             </article>
-            <article className="problem-penalty">
-              <span className="mini-label">PENALTY</span>
-              <h3>Penalty</h3>
-              <p>Performance, power &amp; area lost to guardbands</p>
-            </article>
-            <article className="problem-risk">
-              <span className="mini-label">RISK</span>
-              <h3>Field failure</h3>
-              <p>Failure in the field, product returns</p>
-            </article>
+            <span className="problem-flow-arrow" aria-hidden="true">▼</span>
+            <div className="problem-outcome-grid">
+              <article className="problem-penalty">
+                <span className="mini-label">PENALTY</span>
+                <h3>Lost design margin</h3>
+                <p>Performance, power and area lost to blanket guardbands.</p>
+                <ul><li>Larger cells</li><li>Extra timing slack</li><li>Slower clocks</li><li>Higher voltage</li></ul>
+              </article>
+              <article className="problem-risk">
+                <span className="mini-label">RISK</span>
+                <h3>Field failure</h3>
+                <p>Failure in the field, product returns.</p>
+              </article>
+            </div>
           </div>
         </div>
       </section>
 
       <section className="home-slide wrap">
-        <SlideHeading number="03" eyebrow="SOFTWARE PRODUCTS" title="Software Products" />
+        <SlideHeading eyebrow="SOFTWARE PRODUCTS" title="Software Products" />
         <div className="products-grid">
           <ProductColumn
             title="Technology Solutions"
@@ -232,7 +284,7 @@ export default function HomeSlides() {
 
       <section className="home-slide lifecycle-slide">
         <div className="wrap">
-          <SlideHeading number="04" eyebrow="SOFTWARE PRODUCTS USE CASES" title="Software Products Use Cases" />
+          <SlideHeading eyebrow="SOFTWARE PRODUCTS USE CASES" title="Software Products Use Cases" />
           <div className="lifecycle-header" aria-hidden="true">
             <span>LIFECYCLE STAGE</span><span>TOOLS &amp; INPUT</span><span>FEATURES</span><span>VALUE PROPOSITION</span>
           </div>
@@ -256,11 +308,11 @@ export default function HomeSlides() {
       </section>
 
       <section className="home-slide wrap advantage-slide">
-        <SlideHeading number="05" eyebrow="RELSYM SOLUTIONS ADVANTAGE" title="Relsym Solutions Advantage" />
+        <SlideHeading eyebrow="RELSYM SOLUTIONS ADVANTAGE" title="RELSYM Solutions Advantage" />
         <div className="comparison-table">
           <div className="comparison-head comparison-topic" aria-hidden="true" />
           <div className="comparison-head traditional-head">Traditional: empirical analysis</div>
-          <div className="comparison-head relsym-head">Relsym: physics-based analysis</div>
+          <div className="comparison-head relsym-head">RELSYM: physics-based analysis</div>
           {ADVANTAGES.map((item) => (
             <div className="comparison-row" key={item.topic}>
               <h3>{item.topic}</h3>

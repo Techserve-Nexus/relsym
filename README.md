@@ -1,7 +1,7 @@
 <<<<<<< HEAD
-# RelSym website (Next.js, Vercel-ready)
+# RELSYM website (Next.js, Vercel-ready)
 
-Next.js 14 (App Router, plain JavaScript, no UI libraries). Visual system, palette, layout and templates are taken from `relsym-preview.html`; all copy comes from `Relsym_Website.pptx`, `Relsym_Website_Content_Brief.docx` and `RelSym_Website_Structure_Content_Outline.docx`.
+Next.js 14 (App Router, plain JavaScript, no UI libraries). Visual system, palette, layout and templates are taken from `relsym-preview.html`; all copy comes from `RELSYM_Website.pptx`, `RELSYM_Website_Content_Brief.docx` and `RELSYM_Website_Structure_Content_Outline.docx`.
 
 ## Pages
 
@@ -31,7 +31,7 @@ The form posts to `app/api/contact/route.js`, which emails **support@relsym.com*
 1. Create a Resend account, add and verify the `relsym.com` domain, create an API key.
 2. In Vercel → Project → Settings → Environment Variables add:
    - `RESEND_API_KEY`
-   - `CONTACT_FROM_EMAIL` e.g. `RelSym Website <website@relsym.com>` (address on the verified domain)
+   - `CONTACT_FROM_EMAIL` e.g. `RELSYM Website <website@relsym.com>` (address on the verified domain)
    - `CONTACT_TO_EMAIL` = `support@relsym.com` (default if omitted)
    - `NEXT_PUBLIC_SITE_URL` = `https://relsym.com` (or your Vercel URL)
 3. Redeploy. Spam protection: honeypot field + simple per-IP rate limit.
@@ -39,7 +39,7 @@ The form posts to `app/api/contact/route.js`, which emails **support@relsym.com*
 ## Deploy: GitHub → Vercel
 
 ```bash
-git init && git add . && git commit -m "RelSym website"
+git init && git add . && git commit -m "RELSYM website"
 git branch -M main
 git remote add origin https://github.com/<org>/<repo>.git
 git push -u origin main
@@ -55,7 +55,7 @@ In Vercel choose **Add New → Project → Import** the repository. Framework (N
 - Advisors / company facts: `components/AboutData.js`
 - Styles: `app/globals.css` (first block is the preview's CSS verbatim; additions are at the end)
 
-## Items for RelSym to confirm
+## Items for RELSYM to confirm
 
 - Full postal address (only "Mumbai, India / IIT Bombay incubation" is in the files) — edit `lib/site.js`.
 - Company LinkedIn URL (`linkedin.com/company/144796099`) — flagged as unverified in the brief.
@@ -63,5 +63,5 @@ In Vercel choose **Add New → Project → Import** the repository. Framework (N
 - Publication abstracts/links and technical-note content.
 =======
 # relsym
-Relsym website deployed
+RELSYM website deployed
 >>>>>>> 6072de7370a2c5345cce600790742f68a8afd4f5

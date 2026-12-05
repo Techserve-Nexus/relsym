@@ -19,7 +19,7 @@ export default function ContactForm() {
       const json = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(json.error || 'Something went wrong.');
       form.reset();
-      setState({ status: 'ok', msg: 'Thank you — your message has been sent to the RelSym team. We will reply by email.' });
+      setState({ status: 'ok', msg: 'Thank you — your message has been sent to the RELSYM team. We will reply by email.' });
     } catch (err) {
       setState({ status: 'error', msg: `${err.message} You can also write to ${SITE.email}.` });
     }

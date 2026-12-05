@@ -6,8 +6,8 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="wrap site-footer-inner">
         <div className="site-footer-brand">
-          <Link href="/" aria-label="RelSym home">
-            <img className="logo" src="/brand/logo.png" width="170" height="78" alt="RelSym" />
+          <Link href="/" aria-label="RELSYM home">
+            <img className="logo" src="/brand/logo.png" width="170" height="78" alt="RELSYM" />
           </Link>
           <p>{SITE.tagline}</p>
           <p>Semiconductor CMOS Technology and Design</p>
@@ -19,7 +19,7 @@ export default function Footer() {
           <span>CONTACT US</span>
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
           <Link href="/about#contact">Contact</Link>
-          <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">Relsym on LinkedIn ↗</a>
+          <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">RELSYM on LinkedIn ↗</a>
         </div>
       </div>
     </footer>

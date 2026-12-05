@@ -44,10 +44,10 @@ export async function POST(req) {
   }
 
   const to = process.env.CONTACT_TO_EMAIL || 'support@relsym.com';
-  const from = process.env.CONTACT_FROM_EMAIL || 'RelSym Website <onboarding@resend.dev>';
+  const from = process.env.CONTACT_FROM_EMAIL || 'RELSYM Website <onboarding@resend.dev>';
 
-  const text = `New enquiry from the RelSym website\n\nName: ${name}\nCompany: ${company}\nEmail: ${email}\nArea of interest: ${interest}\n\nMessage:\n${message}\n`;
-  const html = `<h2>New enquiry from the RelSym website</h2>
+  const text = `New enquiry from the RELSYM website\n\nName: ${name}\nCompany: ${company}\nEmail: ${email}\nArea of interest: ${interest}\n\nMessage:\n${message}\n`;
+  const html = `<h2>New enquiry from the RELSYM website</h2>
 <p><b>Name:</b> ${esc(name)}<br/><b>Company:</b> ${esc(company)}<br/><b>Email:</b> ${esc(email)}<br/><b>Area of interest:</b> ${esc(interest)}</p>
 <p><b>Message:</b></p><p>${esc(message).replace(/\n/g, '<br/>')}</p>`;
 
@@ -55,7 +55,7 @@ export async function POST(req) {
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from, to: [to], reply_to: email, subject: `[RelSym website] ${interest} — ${name}, ${company}`, text, html }),
+      body: JSON.stringify({ from, to: [to], reply_to: email, subject: `[RELSYM website] ${interest} — ${name}, ${company}`, text, html }),
     });
     if (!res.ok) {
       console.error('Resend error', res.status, await res.text());

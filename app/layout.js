@@ -1,14 +1,15 @@
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import ScrollEnhancements from '@/components/ScrollEnhancements';
 
 export const metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://relsym.com'),
-  title: { default: 'RelSym | Semiconductor Reliability Intelligence', template: '%s | RelSym' },
+  title: { default: 'RELSYM | Semiconductor Reliability Intelligence', template: '%s | RELSYM' },
   description:
-    'RelSym is a multi-scale, physics-based reliability simulation platform for semiconductor CMOS technology and design — an IIT Bombay spinout.',
+    'RELSYM is a multi-scale, physics-based reliability simulation platform for semiconductor CMOS technology and design — an IIT Bombay spinout.',
   icons: { icon: '/brand/logo.png' },
-  openGraph: { title: 'RelSym', description: 'Reliable Platform for Reliability Simulation', type: 'website', images: ['/images/wafer.webp'] },
+  openGraph: { title: 'RELSYM', description: 'Reliable Platform for Reliability Simulation', type: 'website', images: ['/images/wafer.webp'] },
 };
 
 export const viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover' };
@@ -18,6 +19,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body>
         <a className="skip" href="#main">Skip to content</a>
+        <ScrollEnhancements />
         <Header />
         <main id="main">{children}</main>
         <Footer />

@@ -1,10 +1,10 @@
 import ReliabilityIcon from '@/components/ReliabilityIcon';
 
-function SectionFrame({ id, number, title, lead, description, children, className = '' }) {
+function SectionFrame({ id, title, intro, lead, description, children, className = '' }) {
   return (
     <section className={`web-section fabless-section ${className}`} id={id} aria-labelledby={`${id}-title`}>
-      <span className="eyebrow">{number} / DESIGN RELIABILITY</span>
       <h2 id={`${id}-title`}>{title}</h2>
+      {intro ? <p className="section-intro">{intro}</p> : null}
       {lead ? <p className="fabless-lead">{lead}</p> : null}
       {description ? <p className="fabless-description">{description}</p> : null}
       {children}
@@ -24,8 +24,8 @@ function FablessNeeds() {
     <SectionFrame
       className="fabless-needs"
       id="s16"
+      intro="Fabless design teams need aging analysis that reflects real workloads, rests on device physics and drops into the tools they already use. RELSYM delivers all three and shows where margin is actually needed."
       lead="Workload-aware, physics-based aging that fits existing design flows"
-      number="16"
       title="What Fabless Design Teams Need"
     >
       <div className="fabless-needs-grid">
@@ -40,7 +40,7 @@ function FablessNeeds() {
         ))}
       </div>
       <p className="fabless-needs-note">
-        Relsym is designed to add reliability intelligence to existing design flows, not replace the customer’s EDA stack.
+        RELSYM is designed to add reliability intelligence to existing design flows, not replace the customer’s EDA stack.
       </p>
     </SectionFrame>
   );
@@ -57,8 +57,8 @@ function FablessSummary() {
     <SectionFrame
       className="fabless-summary"
       id="s24"
+      intro="By combining device-aging models with actual activity, voltage and temperature histories, RELSYM turns blanket assumptions into targeted design decisions."
       lead="Reliability analysis that follows the way the chip actually operates"
-      number="24"
       title="Summary"
     >
       <div className="fabless-summary-callout">
@@ -186,8 +186,8 @@ function MarginProblem() {
       className="fabless-margin-problem"
       description="Advanced nodes, higher operating stress and dynamic workloads make blanket aging assumptions increasingly costly."
       id="s15"
+      intro="Real chips do not run at one fixed duty cycle. They toggle, rest, boost and throttle. A single blanket aging margin ignores all of that, so fabless teams either give away Power, Performance and Area (PPA) or carry hidden field risk."
       lead="Conventional aging margins are increasingly disconnected from real workloads."
-      number="15"
       title="The Problem with Blanket Aging Margins"
     >
       <div className="fabless-problem-grid">
@@ -218,11 +218,11 @@ function DesignPlatform() {
       className="fabless-platform"
       description="CARAT connects physics-based device aging to workload-aware circuit performance."
       id="s17"
+      intro="Circuit Aging Reliability Analysis Tool (CARAT) takes the customer’s PDK data, netlists and mission profiles and replays physics-based device aging through the circuits. The outputs are aged delay, sensitivity to workload and targeted guardband guidance, all within the existing flow."
       lead="Designed to fit the existing fabless design workflow."
-      number="17"
-      title="Relsym Platform for Design Reliability"
+      title="RELSYM Platform for Design Reliability"
     >
-      <ul className="fabless-tool-list" aria-label="Relsym design reliability tools and flows">
+      <ul className="fabless-tool-list" aria-label="RELSYM design reliability tools and flows">
         {platformTools.map(([name, detail]) => (
           <li key={name}>
             <strong>{name}</strong>
@@ -243,7 +243,7 @@ function DesignPlatform() {
       </ol>
       <p className="fabless-deployment">
         <strong>Deployment principle</strong>
-        Start with one block and existing design data; add Relsym where workload-aware aging improves prediction or margin decisions.
+        Start with one block and existing design data; add RELSYM where workload-aware aging improves prediction or margin decisions.
       </p>
     </SectionFrame>
   );
@@ -260,8 +260,8 @@ function SignoffFlow() {
     <SectionFrame
       className="fabless-signoff"
       id="s18"
+      intro="Calibrate once at the device level, then reuse the same physics from circuit analysis through design signoff. Margins become a targeted decision instead of a blanket assumption."
       lead="One physics engine. Three stages: foundation, circuit analysis and signoff."
-      number="18"
       title="From PDK Data to Design Signoff"
     >
       <ol className="fabless-signoff-flow">
@@ -277,9 +277,6 @@ function SignoffFlow() {
           </li>
         ))}
       </ol>
-      <p className="fabless-signoff-note">
-        Calibrate once at the device level, then reuse the same physics from circuit analysis through design signoff.
-      </p>
     </SectionFrame>
   );
 }
@@ -295,9 +292,9 @@ function ValueProposition() {
     <SectionFrame
       className="fabless-value"
       id="s19"
+      intro="RELSYM changes what gets modeled—real stress history, DVFS and physics-based degradation—and where it matters in the design flow, from library characterization to timing signoff and aging sensors. Margin moves from blanket to targeted."
       lead="Why physics- and history-aware aging changes the design workflow."
-      number="19"
-      title="Relsym Platform Value Proposition"
+      title="RELSYM Platform Value Proposition"
     >
       <div className="fabless-applies">
         <strong>Applies to</strong>
@@ -311,14 +308,14 @@ function ValueProposition() {
       <section className="fabless-value-block" aria-labelledby="fabless-model-differences">
         <div className="fabless-block-heading">
           <span>01</span>
-          <h3 id="fabless-model-differences">What Relsym models differently</h3>
+          <h3 id="fabless-model-differences">What RELSYM models differently</h3>
         </div>
         <div className="fabless-difference-grid">
           {modelDifferences.map(([topic, today, relsym]) => (
             <article key={topic}>
               <h4>{topic}</h4>
               <p className="fabless-today"><span>Today</span>{today}</p>
-              <p className="fabless-with-relsym"><span>With Relsym</span>{relsym}</p>
+              <p className="fabless-with-relsym"><span>With RELSYM</span>{relsym}</p>
             </article>
           ))}
         </div>
@@ -337,7 +334,7 @@ function ValueProposition() {
                 <h4>{stage.name}</h4>
               </div>
               <p className="fabless-today"><span>Today</span>{stage.today}</p>
-              <p className="fabless-with-relsym"><span>With Relsym</span>{stage.relsym}</p>
+              <p className="fabless-with-relsym"><span>With RELSYM</span>{stage.relsym}</p>
             </article>
           ))}
         </div>
@@ -356,8 +353,8 @@ function MissionProfileUseCase() {
       className="fabless-mission"
       id="s20"
       description="How CARAT turns customer stress vectors into aged circuit performance."
+      intro="CARAT models the actual workload over time—toggle patterns, recovery periods, turbo and throttle—not an averaged duty cycle. It shows where margins are too generous and where real usage hides aging risk."
       lead="Model the mission profile, not just an average duty cycle."
-      number="20"
       title="Use Case 1: Mission-Profile Aging"
     >
       <div className="fabless-mission-layout">
@@ -371,7 +368,7 @@ function MissionProfileUseCase() {
         <div className="fabless-mission-enabled">
           <div className="fabless-workflow-heading">
             <span className="fabless-mark is-success" aria-hidden="true">✓</span>
-            <h3>Relsym-enabled analysis</h3>
+            <h3>RELSYM-enabled analysis</h3>
           </div>
           <ol>
             {missionSteps.map(([title, detail], index) => (
@@ -411,8 +408,8 @@ function CustomMsUseCase() {
       className="fabless-custom-ms"
       id="s21"
       description="Analyze custom circuits using their real netlists, device models and operating profiles."
+      intro="For high-value custom blocks such as SRAM, PLLs and SerDes, CARAT simulates aging on the real netlist under real stress. Fabless teams get block-level margins they can defend."
       lead="Predict aging in high-value Custom MS blocks."
-      number="21"
       title="Use Case 2: Custom MS Blocks"
     >
       <div className="fabless-three-stage">
@@ -458,8 +455,8 @@ function FunctionalTimingUseCase() {
       className="fabless-functional-timing"
       id="s22"
       description="Start with STA, then apply aging analysis selectively to the paths and blocks that matter most."
+      intro="For large digital blocks, the analysis starts from STA and applies detailed aging only to the paths that matter. Aged delays are back-annotated so ECO and margin decisions rest on real activity."
       lead="Make digital timing reliability more functional-aware."
-      number="22"
       title="Use Case 3: Functional Timing Reliability"
     >
       <ol className="fabless-timing-flow">

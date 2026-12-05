@@ -16,6 +16,8 @@ export default function Page() {
           title="Fabs"
           text="Reliability is becoming a process-development bottleneck."
           variant="fabs"
+          image="/images/wafer-process.jpg"
+          imageAlt="Gloved technician handling a wafer inside semiconductor fabrication equipment."
         />
       }
     />

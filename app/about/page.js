@@ -9,7 +9,18 @@ const CAREER = [
   ['PhD, IIT Bombay', '1999'],
   ['Bell Labs, USA', '2000–2001'],
   ['Faculty, EE, IIT Bombay', '2002–present'],
-  ['Relsym founded', 'October 2025'],
+  ['RELSYM founded', 'October 2025'],
+];
+
+const AT_A_GLANCE = [
+  ['Incorporated', 'RELSYM Solutions Pvt. Ltd. · October 2025'],
+  ['Incubated', 'SINE, IIT Bombay · Mumbai, India'],
+  ['Exclusive licensing rights', 'From IIT Bombay'],
+  ['Research foundation', '25+ years · Mahapatra group, EE, IIT Bombay'],
+  ['Results validated', 'Published with leading industrial partners'],
+  ['Industry engagement', 'Foundry · Fabless · IDM · EDA · Fab-Tool'],
+  ['Venture funded', 'Indian venture capital funds'],
+  ['Co-founders', 'Prof. Souvik Mahapatra and Sahana Mukherjee'],
 ];
 
 export default function About() {
@@ -23,8 +34,26 @@ export default function About() {
         action={{ href: '#contact', label: 'Contact us' }}
       />
       <div className="about-page wrap">
+        <section className="about-overview" aria-labelledby="about-overview-title">
+          <div className="about-overview-heading">
+            <span className="eyebrow">AT A GLANCE</span>
+            <h2 id="about-overview-title">RELSYM at a Glance</h2>
+            <p>
+              RELSYM Solutions Pvt. Ltd. is a deep-tech company spun out of Prof. Souvik Mahapatra’s research at IIT Bombay and incubated at the Society for Innovation and Entrepreneurship (SINE), IIT Bombay. RELSYM predicts how semiconductor chips age and fail, helping fabs and fabless design teams build reliability in rather than pad for it.
+            </p>
+            <span className="about-overview-tagline">Reliable Platform for Reliability Simulation™ · Semiconductor CMOS Technology and Design</span>
+          </div>
+          <div className="about-glance-grid">
+            {AT_A_GLANCE.map(([label, detail]) => (
+              <article className="about-glance-item" key={label}>
+                <span>{label}</span>
+                <strong>{detail}</strong>
+              </article>
+            ))}
+          </div>
+        </section>
         <a className="company-link" href={SITE.linkedin} target="_blank" rel="noopener noreferrer">
-          Relsym on LinkedIn: Relsym company page ↗
+          RELSYM on LinkedIn: company page ↗
         </a>
 
         <section className="founder-section">
@@ -65,10 +94,9 @@ export default function About() {
             </dl>
           </div>
         </section>
-
         <section className="advisor-section">
           <div className="advisor-heading">
-            <span className="eyebrow">ADVISOR NETWORK</span>
+            <span className="eyebrow">MANAGEMENT & ADVISOR NETWORK</span>
             <p>Semiconductor manufacturing, EDA and device modeling, fabless go-to-market and scaling deep-tech software businesses.</p>
           </div>
           <div className="advisor-grid">
@@ -91,7 +119,7 @@ export default function About() {
           <div className="team-statement">
             <span className="eyebrow">PRODUCT &amp; APPLICATION TEAM</span>
             <p>Cross-functional product development, application development, validation, UI/UX and customer support, built around the licensed IIT Bombay technology.</p>
-            <img className="team-statement-logo" src="/brand/logo.png" width="300" height="150" alt="RelSym — Reliable Platform for Reliability Simulation" />
+            <img className="team-statement-logo" src="/brand/logo.png" width="300" height="150" alt="RELSYM — Reliable Platform for Reliability Simulation" />
           </div>
           <div className="contact-block" id="contact">
             <span className="eyebrow">CONTACT US</span>
@@ -99,7 +127,7 @@ export default function About() {
             <a className="contact-email" href={`mailto:${SITE.email}`}>{SITE.email}</a>
             <ContactForm />
             <h3>Prospective employees</h3>
-            <a className="textlink" href={SITE.linkedin} target="_blank" rel="noopener noreferrer">Relsym on LinkedIn ↗</a>
+            <a className="textlink" href={SITE.linkedin} target="_blank" rel="noopener noreferrer">RELSYM on LinkedIn ↗</a>
           </div>
         </section>
       </div>

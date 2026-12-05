@@ -8,8 +8,8 @@ export default function Header() {
   return (
     <header>
       <div className="nav wrap">
-        <Link href="/" aria-label="RelSym home">
-          <img className="logo" src="/brand/logo.png" width="170" height="78" alt="RelSym — Reliable Platform for Reliability Simulation" />
+        <Link href="/" aria-label="RELSYM home">
+          <img className="logo" src="/brand/logo.png" width="170" height="78" alt="RELSYM — Reliable Platform for Reliability Simulation" />
         </Link>
         <nav aria-label="Main navigation">
           {NAV.map((n) => {

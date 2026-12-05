@@ -63,15 +63,17 @@ export default function FabComparison() {
 
   return (
     <section className="web-section chapter-8 fab-comparison" id="s8">
-      <span className="eyebrow">08 / ENGINEERING</span>
       <p className="eyebrow fab-comparison-kicker">FAB RELIABILITY, END TO END</p>
-      <h2>What Fabs Need — and How Relsym Delivers</h2>
+      <h2>What Fabs Need — and How RELSYM Delivers</h2>
+      <p className="section-intro">
+        RELSYM replaces curve-fitting with physics. Fabs get the true root mechanism, reliable lifetime projections from short tests, and one calibrated model that carries learning from pathfinding all the way to production.
+      </p>
       <p className="fab-comparison-lead">From empirical fitting to physics-based reliability analytics.</p>
       <p className="fab-comparison-intro">
         A physics-based analysis layer on top of existing measurement, TCAD and EDA flows.
       </p>
 
-      <ol className="fab-comparison-flow" aria-label="How Relsym adds to existing fab workflows">
+      <ol className="fab-comparison-flow" aria-label="How RELSYM adds to existing fab workflows">
         <li><span>EXISTING INPUTS</span><strong>Measurement · TCAD · EDA</strong></li>
         <li><span>EMPIRICAL TODAY</span><strong>Fit observed shifts</strong></li>
         <li><span>RELSYM PHYSICS-BASED</span><strong>Separate mechanisms</strong></li>
@@ -104,7 +106,7 @@ export default function FabComparison() {
             <tr>
               <th scope="col">Fab need</th>
               <th className="is-empirical" scope="col">Empirical today</th>
-              <th className="is-relsym" scope="col">Relsym physics-based</th>
+              <th className="is-relsym" scope="col">RELSYM physics-based</th>
               <th className="is-result" scope="col">Result</th>
             </tr>
           </thead>
@@ -119,7 +121,7 @@ export default function FabComparison() {
                     {isRelevant ? <span className="fab-comparison-relevance">In focus for {activeStage.label}</span> : null}
                   </th>
                   <td className="is-empirical" data-label="Empirical today">{item.empirical}</td>
-                  <td className="is-relsym" data-label="Relsym physics-based">{item.relsym}</td>
+                  <td className="is-relsym" data-label="RELSYM physics-based">{item.relsym}</td>
                   <td className="is-result" data-label="Result">{item.result}</td>
                 </tr>
               );
@@ -129,7 +131,7 @@ export default function FabComparison() {
       </div>
 
       <p className="fab-comparison-footnote">
-        Relsym is designed around fab workflows—not as another general-purpose TCAD environment.
+        RELSYM is designed around fab workflows—not as another general-purpose TCAD environment.
       </p>
     </section>
   );

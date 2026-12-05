@@ -1,10 +1,10 @@
 import ReliabilityIcon from '@/components/ReliabilityIcon';
 
-function SectionFrame({ id, number, title, lead, description, children, className = '' }) {
+function SectionFrame({ id, title, intro, lead, description, children, className = '' }) {
   return (
     <section className={`web-section fab-workflow-section ${className}`} id={id} aria-labelledby={`${id}-title`}>
-      <span className="eyebrow">{number} / FAB RELIABILITY</span>
       <h2 id={`${id}-title`}>{title}</h2>
+      {intro ? <p className="section-intro">{intro}</p> : null}
       {lead ? <p className="fab-workflow-lead">{lead}</p> : null}
       {description ? <p className="fab-workflow-description">{description}</p> : null}
       {children}
@@ -24,8 +24,8 @@ function ReliabilityBottleneckSection() {
       className="fab-reliability-bottleneck"
       description="Advanced nodes, higher power density and more aggressive operating profiles make traditional guardbanding increasingly costly."
       id="s7"
+      intro="At advanced nodes, reliability qualification is slowing down process development. Overlapping degradation mechanisms and long stress campaigns make it hard for fabs to learn quickly and to know which process step caused a shift."
       lead="Reliability is becoming a process-development bottleneck"
-      number="07"
       title="Development Bottleneck for Fab Reliability"
     >
       <div className="fab-bottleneck-cards">
@@ -113,7 +113,7 @@ const analysisSteps = [
 
 const productionSteps = [
   ['Scribe-line / monitor data', 'Short-time, high-bias reliability measurement'],
-  ['Calibrated Relsym model', 'Reference parameters carried forward from development'],
+  ['Calibrated RELSYM model', 'Reference parameters carried forward from development'],
   ['Physics-based extrapolation', 'Correct delay and separate mechanism contributions'],
   ['Fab action', 'Flag true excursions and identify likely process drift'],
 ];
@@ -124,11 +124,11 @@ function PlatformSection() {
       className="fab-platform"
       description="Physics-based models turn reliability data a fab already measures into process intelligence."
       id="s9"
+      intro="Using the reliability data a fab already measures, RELSYM’s four analysis tools return lifetime figures, root-cause hypotheses and earlier excursion warnings. The platform plugs into existing lab, integration and Process Design Kit (PDK) flows rather than replacing them."
       lead="One engine across pathfinding, development and production monitoring."
-      number="09"
-      title="Relsym Platform for Fab Reliability"
+      title="RELSYM Platform for Fab Reliability"
     >
-      <ul className="fab-platform-tools" aria-label="Relsym fab analysis tools">
+      <ul className="fab-platform-tools" aria-label="RELSYM fab analysis tools">
         {platformTools.map(([name, fullName]) => (
           <li key={name}>
             <strong>{name}</strong>
@@ -152,7 +152,7 @@ function PlatformSection() {
       </ol>
       <p className="fab-platform-principle">
         <strong>Deployment principle</strong>
-        Start with existing data and measurement flows. Add Relsym where it enables a faster or more accurate decision.
+        Start with existing data and measurement flows. Add RELSYM where it enables a faster or more accurate decision.
       </p>
     </SectionFrame>
   );
@@ -163,8 +163,8 @@ function PathfindingSection() {
     <SectionFrame
       className="fab-pathfinding"
       id="s10"
+      intro="Fabs can rule out weak process options from short-loop MOSCAP data, before costly transistor development begins. Only the most promising candidates move forward."
       lead="Pathfinding: identify reliability risk before investing in full transistor development."
-      number="10"
       title="Use Case 1: Screen Process Options Earlier"
     >
       <div className="fab-pathfinding-layout">
@@ -181,7 +181,7 @@ function PathfindingSection() {
         <div className="fab-pathfinding-enabled">
           <div className="fab-workflow-subheading">
             <span className="fab-status-mark" aria-hidden="true">✓</span>
-            <h3>Relsym-enabled path</h3>
+            <h3>RELSYM-enabled path</h3>
           </div>
           <ol className="fab-step-flow">
             {pathfindingSteps.map(([title, detail], index) => (
@@ -207,8 +207,8 @@ function ProcessLearningSection() {
     <SectionFrame
       className="fab-process-learning"
       id="s11"
+      intro="RELSYM untangles sparse, delayed measurements into the separate physical mechanisms behind them. Fab engineers get trustworthy PDK aging parameters and a clear link back to process changes."
       lead="Technology development: move beyond pass/fail toward mechanism-level understanding."
-      number="11"
       title="Use Case 2: Data to Process Learning"
     >
       <div className="fab-learning-flow">
@@ -225,7 +225,7 @@ function ProcessLearningSection() {
         <article className="fab-learning-panel is-analysis">
           <div className="fab-workflow-subheading">
             <span className="fab-status-mark" aria-hidden="true">02</span>
-            <h3>Relsym analysis</h3>
+            <h3>RELSYM analysis</h3>
           </div>
           <ol>
             {analysisSteps.map((step) => <li key={step}>{step}</li>)}
@@ -264,8 +264,8 @@ function ProductionMonitoringSection() {
       className="fab-production"
       description="Use a calibrated physics model to interpret fast, sparse line-monitor data."
       id="s12"
+      intro="On the production line, RELSYM turns quick scribe-line measurements into clear decisions: which flags are real excursions, and which process step has probably drifted. That means fewer false alarms and less downtime."
       lead="Make production reliability monitoring more actionable."
-      number="12"
       title="Use Case 3: Actionable Production Monitoring"
     >
       <ol className="fab-production-flow">
@@ -296,7 +296,7 @@ function ProductionMonitoringSection() {
 function StartSection() {
   const steps = [
     ['Select', 'Choose one mechanism, technology or dataset where today’s flow is slow, ambiguous or over-conservative.'],
-    ['Calibrate', 'Use existing reliability data to calibrate Relsym’s physics parameters.'],
+    ['Calibrate', 'Use existing reliability data to calibrate RELSYM’s physics parameters.'],
     ['Benchmark', 'Compare fit quality, extrapolation and root-cause insight with the current method.'],
     ['Operationalize', 'Define the handoff into pathfinding, development or production monitoring.'],
   ];
@@ -305,10 +305,10 @@ function StartSection() {
     <SectionFrame
       className="fab-start"
       id="s13"
+      intro="The fab starts small and measures the results: it picks one reliability problem, calibrates RELSYM on data it already owns, and benchmarks it side by side with its current method."
       lead="Begin with one high-value reliability problem."
-      number="13"
       title="A Practical Way to Start"
-      description="Benchmark Relsym against the fab’s existing methodology, using data the team already owns."
+      description="Benchmark RELSYM against the fab’s existing methodology, using data the team already owns."
     >
       <ol className="fab-start-steps">
         {steps.map(([title, detail], index) => (
@@ -340,8 +340,8 @@ function SummarySection() {
     <SectionFrame
       className="fab-summary"
       id="s14"
+      intro="RELSYM turns reliability testing from a qualification gate into a continuous source of process learning, from pathfinding through to production."
       lead="A reliability intelligence layer for fabs."
-      number="14"
       title="From Reliability Data to Fab Decisions"
       description="Physics-based reliability modeling turns testing from a qualification checkpoint into a faster process-learning system."
     >

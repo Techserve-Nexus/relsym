@@ -2,7 +2,21 @@ import { Fragment } from 'react';
 import FabComparison from '@/components/FabComparison';
 import FabWorkflowSections from '@/components/FabWorkflowSections';
 
-const clean = (t) => t.replace(/&amp;/g, '&');
+const withoutSlideNumbers = (html) => html.replace(/<span class="eyebrow">\d{1,2}\s*\/[^<]*<\/span>/g, '');
+
+const SECTION_INTROS = {
+  s23: 'The customer proves the value on one block, a set of critical paths or one workload, comparing RELSYM with current aging assumptions on its own design data before a wider rollout.',
+  s29: 'The customer chooses one open technology decision and a few representative circuits, then checks, using data it already has, whether accounting for aging changes the answer before the first wafer.',
+};
+
+function addSectionIntro(html, id) {
+  const cleanedHtml = withoutSlideNumbers(html);
+  const intro = SECTION_INTROS[id];
+  if (!intro) return cleanedHtml;
+
+  const safeIntro = intro.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return cleanedHtml.replace('</h2>', `</h2><p class="section-intro">${safeIntro}</p>`);
+}
 
 const SECTION_VISUALS = {
   s18: {
@@ -91,7 +105,7 @@ export default function Chapters({ items, banner, customSections = {} }) {
                 <section
                   className={`web-section chapter-${c.n}`}
                   id={c.id}
-                  dangerouslySetInnerHTML={{ __html: c.html }}
+                  dangerouslySetInnerHTML={{ __html: addSectionIntro(c.html, c.id) }}
                 />
               )}
               {SECTION_VISUALS[c.id] && !CustomSection ? <ProcessVisual visual={SECTION_VISUALS[c.id]} /> : null}

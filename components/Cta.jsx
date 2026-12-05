@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-export default function Cta({ title = 'Put physics behind your reliability decisions.', text, label = 'Talk to RelSym ↗' }) {
+export default function Cta({ title = 'Put physics behind your reliability decisions.', text, label = 'Talk to RELSYM ↗' }) {
   return (
     <section className="cta">
       <div className="wrap">

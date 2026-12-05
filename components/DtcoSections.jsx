@@ -1,8 +1,8 @@
-function SectionFrame({ id, number, title, lead, className = '', children }) {
+function SectionFrame({ id, title, intro, lead, className = '', children }) {
   return (
     <section className={`web-section dtco-section ${className}`} id={id} aria-labelledby={`${id}-title`}>
-      <span className="eyebrow">{number} / DESIGN TECHNOLOGY CO-OPTIMIZATION</span>
       <h2 id={`${id}-title`}>{title}</h2>
+      {intro ? <p className="section-intro">{intro}</p> : null}
       {lead ? <p className="dtco-lead">{lead}</p> : null}
       {children}
     </section>
@@ -97,8 +97,8 @@ function ProblemSection() {
     <SectionFrame
       className="dtco-problem"
       id="s25"
+      intro="Today’s Design Technology Co-Optimization (DTCO) optimizes Power, Performance and Area (PPA), and reliability is only checked once silicon exists. RELSYM brings reliability into the loop from the start, so teams optimize for Power, Performance, Area and Reliability (PPAR) instead of PPA plus a guardband."
       lead="DTCO still optimizes power, performance and area first—then accounts for reliability after silicon."
-      number="25"
       title="Problem: Co-Optimization Is Still PPA-First"
     >
       <div className="dtco-problem-overview">
@@ -153,12 +153,12 @@ function PreSiliconSection() {
     <SectionFrame
       className="dtco-presilicon"
       id="s26"
+      intro="Every stage locks in more decisions, and fixing them becomes more expensive. Today, aging is understood only at silicon and qualification. With RELSYM, it is understood from technology pathfinding, when change is still cheap."
       lead="The later aging is understood, the more expensive every corrective action becomes."
-      number="26"
       title="Why Reliability Must Move Pre-Silicon"
     >
       <div className="dtco-timeline-status" aria-hidden="true">
-        <span>With Relsym: aging-aware from here</span>
+        <span>With RELSYM: aging-aware from here</span>
         <span>Today: aging known here</span>
       </div>
       <ol className="dtco-stage-flow">
@@ -198,8 +198,8 @@ function CircuitAgingSection() {
     <SectionFrame
       className="dtco-aging"
       id="s27"
+      intro="One physics chain connects device-level degradation directly to circuit-level aging: from TCAD device aging, through Bias Temperature Instability (BTI) Analysis Tool (BAT), Hot Carrier Analysis Tool (HCAT) and Off-State Stress Analysis Tool (OSSAT) aging models, into Circuit Aging Reliability Analysis Tool (CARAT) circuit simulation, giving aging-aware PPAR for each technology option. After silicon, the same tools analyze measured data, so results stay in one framework."
       lead="Carry calibrated device-aging physics through circuit simulation to compare technology options before silicon."
-      number="27"
       title="From TCAD Aging to Circuit Aging"
     >
       <ol className="dtco-flow-headings" aria-label="Four stages from device physics to co-optimization">
@@ -269,13 +269,13 @@ function PparSection() {
     <SectionFrame
       className="dtco-ppar"
       id="s28"
+      intro="The option that looks best at time zero is not always the one that holds up after aging. Ranking options by PPAR before the first wafer means silicon is spent only on choices that still meet targets at End-of-Life."
       lead="Extend the same pre-silicon DTCO loop with reliability—before the first wafer."
-      number="28"
       title="From PPA to PPAR — Before Silicon"
     >
-      <div className="dtco-loop-comparison" aria-label="Comparison of standard DTCO and the Relsym PPAR flow">
+      <div className="dtco-loop-comparison" aria-label="Comparison of standard DTCO and the RELSYM PPAR flow">
         <LoopRow title="Standard DTCO" steps={standardLoop} tone="standard" />
-        <LoopRow title="With Relsym" steps={relsymLoop} tone="relsym" />
+        <LoopRow title="With RELSYM" steps={relsymLoop} tone="relsym" />
       </div>
       <div className="dtco-decision-layout">
         <figure className="dtco-ranking-chart">
@@ -327,8 +327,8 @@ function SummarySection() {
     <SectionFrame
       className="dtco-summary"
       id="s30"
+      intro="With RELSYM, reliability becomes a design-technology variable decided on day one, not a guardband added after silicon."
       lead="Make reliability a design-technology variable—not a post-silicon guardband."
-      number="30"
       title="Summary"
     >
       <div className="dtco-summary-table" role="table" aria-label="Shift from conventional PPA-first design to pre-silicon PPAR">
