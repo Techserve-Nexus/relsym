@@ -77,7 +77,14 @@ function SlideHeading({ eyebrow, title }) {
   );
 }
 
-function ProductColumn({ title, icon, toolsLabel, tools, focuses, benefits, useCases }) {
+function ProductColumn({ title, icon, toolsLabel, tools, focuses, benefits, useCases, benefitsBetweenUseCases = false }) {
+  const benefitsBlock = (
+    <div className="product-benefits" key="benefits">
+      <span className="mini-label">BENEFITS</span>
+      <ul>{benefits.map((benefit) => <li key={benefit}>{benefit}</li>)}</ul>
+    </div>
+  );
+
   return (
     <article className="product-panel">
       <div className="product-panel-heading">
@@ -104,18 +111,18 @@ function ProductColumn({ title, icon, toolsLabel, tools, focuses, benefits, useC
             {focuses.map((item) => <span key={item}>{item}</span>)}
           </div>
         ) : null}
-        {useCases.map(({ label, items }) => (
-          <div className="product-use-case" key={label}>
-            <span className="mini-label">{label}</span>
-            <div className="use-case-list">
-              {items.map((item) => <span key={item}>{item}</span>)}
+        {useCases.flatMap(({ label, items }, index) => {
+          const itemsBlock = (
+            <div className="product-use-case" key={label}>
+              <span className="mini-label">{label}</span>
+              <div className="use-case-list">
+                {items.map((item) => <span key={item}>{item}</span>)}
+              </div>
             </div>
-          </div>
-        ))}
-        <div className="product-benefits">
-          <span className="mini-label">BENEFITS</span>
-          <ul>{benefits.map((benefit) => <li key={benefit}>{benefit}</li>)}</ul>
-        </div>
+          );
+          return benefitsBetweenUseCases && index === 0 ? [itemsBlock, benefitsBlock] : [itemsBlock];
+        })}
+        {!benefitsBetweenUseCases ? benefitsBlock : null}
       </div>
     </article>
   );
@@ -241,7 +248,7 @@ export default function HomeSlides() {
       </section>
 
       <section className="home-slide wrap">
-        <SlideHeading eyebrow="SOFTWARE PRODUCTS" title="Software Products" />
+        <SlideHeading eyebrow="RELSYM SOLUTIONS" title="Software Products" />
         <p className="products-intro">
           RELSYM offers two families of physics-based tools. Its Technology Solutions help fabs extract real insight from reliability test data, while its Design Solutions bring accurate, workload-aware aging into existing Process Design Kit (PDK) and Electronic Design Automation (EDA) flows for fabless teams.
         </p>
@@ -256,6 +263,7 @@ export default function HomeSlides() {
               { label: 'USE CASES (FABLESS)', items: ['Physics-based Aging Signoff Calculator'] },
             ]}
             benefits={['Fab ecosystem plugin', 'Machine Learning (ML)-assisted process learning', 'Increased test coverage']}
+            benefitsBetweenUseCases
           />
           <ProductColumn
             title="Design Solutions"
@@ -314,12 +322,22 @@ export default function HomeSlides() {
             </div>
           ))}
         </div>
-        <p className="advantage-outcome">
-          <span>Overall</span>
-          High cost, multiple PDK revisions, missed market window
-          <b aria-hidden="true">→</b>
-          Lower cost, accurate PDK estimation, faster time to market
-        </p>
+        <div className="advantage-outcome" role="region" aria-label="Overall comparison summary">
+          <span className="advantage-outcome-badge">Overall</span>
+          <div className="advantage-outcome-flow">
+            <div className="advantage-outcome-side is-traditional">
+              <strong className="advantage-outcome-label">Traditional</strong>
+              <span className="advantage-outcome-arrow" aria-hidden="true">→</span>
+              <span className="advantage-outcome-text">High cost, multiple PDK revisions, missed market window</span>
+            </div>
+            <span className="advantage-outcome-divider" aria-hidden="true">→</span>
+            <div className="advantage-outcome-side is-relsym">
+              <strong className="advantage-outcome-label">RELSYM</strong>
+              <span className="advantage-outcome-arrow" aria-hidden="true">→</span>
+              <span className="advantage-outcome-text">Lower cost, accurate PDK estimation, faster time to market</span>
+            </div>
+          </div>
+        </div>
       </section>
     </div>
   );
