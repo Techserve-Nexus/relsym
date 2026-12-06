@@ -8,17 +8,6 @@ export default function Hero({ eyebrow, title, children, actions, variant = 'hom
           {children}
           {actions ? <div className="actions">{actions}</div> : null}
         </div>
-        <figure className="visual">
-          <img src={image} width="1200" height="900" alt={imageAlt} />
-          <figcaption>
-            <span>{imageLabel}</span>
-            {imageCredit ? (
-              <a href={imageCredit.href} target="_blank" rel="noopener noreferrer">{imageCredit.text}</a>
-            ) : (
-              <span>{imageCaption}</span>
-            )}
-          </figcaption>
-        </figure>
       </div>
     </section>
   );

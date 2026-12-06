@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-const AREAS = ['Fab / Foundry / IDM', 'Fabless / Chip Design', 'DTCO', 'EDA / Ecosystem Partner', 'Investor', 'Careers', 'Other'];
+const AREAS = ['Fab / Foundry / IDM', 'Fabless / Chip Design', 'DTCO', 'EDA / Ecosystem Partner', 'Investor', 'Other'];
 const hits = new Map(); // best-effort, per-instance rate limit
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

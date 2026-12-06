@@ -1,11 +1,10 @@
 export const ADVISORS = [
-  { name: 'Sagar Pushpala', country: 'USA', bg: 'Ex-TSMC, Nuvia, Qualcomm', img: '/team/sagar.jpg', href: 'https://www.linkedin.com/in/sagarpushpala/', handle: 'linkedin.com/in/sagarpushpala' },
+  { name: 'Sahana Mukherjee', country: 'IND', bg: 'Chief Operating Officer, leading finance, compliance, human resources and legal operations.', img: '/team/muk.png' },
   { name: 'Sanjay Natarajan', country: 'USA', bg: 'Ex-Intel, Applied Materials', img: '/team/sanjay.jpg', href: 'https://www.linkedin.com/in/sanjay-natarajan/', handle: 'linkedin.com/in/sanjay-natarajan' },
   { name: 'Vijay Parmar', country: 'USA', bg: 'Ex-Intel, AMD', img: '/team/vijay.jpg', href: 'https://www.linkedin.com/in/vijay-parmar-b38329/', handle: 'linkedin.com/in/vijay-parmar-b38329' },
   { name: 'Victor Moroz', country: 'USA', bg: 'Ex-Synopsys', img: '/team/victor.png', href: 'https://www.linkedin.com/in/victor-moroz-4b854326/', handle: 'linkedin.com/in/victor-moroz-4b854326' },
   { name: 'Som Pal Choudhury', country: 'IND', bg: 'Ex-Cadence, ADI', img: '/team/som.jpg', href: 'https://www.linkedin.com/in/somshubhro/', handle: 'linkedin.com/in/somshubhro' },
-  { name: 'Sahana Mukherjee', country: 'IND', bg: 'Chief Operating Officer, leading finance, compliance, human resources and legal operations.', img: '/team/muk.png', href: 'https://www.linkedin.com/in/somshubhro/', handle: 'linkedin.com/in/somshubhro' },
-
+  { name: 'Sagar Pushpala', country: 'USA', bg: 'Ex-TSMC, Nuvia, Qualcomm', img: '/team/sagar.jpg', href: 'https://www.linkedin.com/in/sagarpushpala/', handle: 'linkedin.com/in/sagarpushpala' },
 ];
 
 export const FACTS = [

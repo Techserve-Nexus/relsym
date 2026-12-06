@@ -1,4 +1,5 @@
 import { ADVISORS } from '@/components/AboutData';
+import CareerForm from '@/components/CareerForm';
 import ContactForm from '@/components/ContactForm';
 import PageBanner from '@/components/PageBanner';
 import { SITE } from '@/lib/site';
@@ -29,7 +30,7 @@ export default function About() {
       <PageBanner
         eyebrow="ABOUT RELSYM"
         title="Team and advisors"
-        text="Technical leadership, advisor network, and product & application team."
+        text="Technical leadership, advisor network, and opportunities to join the RELSYM team."
         variant="about"
         action={{ href: '#contact', label: 'Contact us' }}
       />
@@ -106,30 +107,37 @@ export default function About() {
                 <div>
                   <h3>{advisor.name} <span>({advisor.country})</span></h3>
                   <p>{advisor.bg}</p>
-                  <a className="textlink" href={advisor.href} target="_blank" rel="noopener noreferrer">
-                    LinkedIn: {advisor.handle.replace('linkedin.com/in/', '')} ↗
-                  </a>
+                  {advisor.href ? (
+                    <a className="textlink" href={advisor.href} target="_blank" rel="noopener noreferrer">
+                      LinkedIn: {advisor.handle.replace('linkedin.com/in/', '')} ↗
+                    </a>
+                  ) : null}
                 </div>
               </article>
             ))}
           </div>
         </section>
 
+        <section className="product-team-banner" aria-labelledby="product-team-title">
+          <h2 id="product-team-title">PRODUCT &amp; APPLICATION TEAM</h2>
+          <p>Cross-functional product development, application development, validation, UI/UX and customer support, built around the licensed IIT Bombay technology.</p>
+        </section>
+
         <section className="team-contact">
-          <div className="team-statement">
-            <span className="eyebrow">PRODUCT &amp; APPLICATION TEAM</span>
-            <p>Cross-functional product development, application development, validation, UI/UX and customer support, built around the licensed IIT Bombay technology.</p>
-            <img className="team-statement-logo" src="/brand/logo.png" width="300" height="150" alt="RELSYM — Reliable Platform for Reliability Simulation" />
-          </div>
           <div className="contact-block" id="contact">
             <span className="eyebrow">CONTACT US</span>
             <h2>Customers</h2>
             <a className="contact-email" href={`mailto:${SITE.email}`}>{SITE.email}</a>
             <ContactForm />
-            <h3>Prospective employees</h3>
-            <a className="textlink" href={SITE.linkedin} target="_blank" rel="noopener noreferrer">RELSYM on LinkedIn ↗</a>
+          </div>
+          <div className="career-block">
+            <span className="eyebrow">CAREER OPPORTUNITIES</span>
+            <h2>Join RELSYM</h2>
+            <a className="career-email" href="mailto:operations@relsym.com">operations@relsym.com</a>
+            <CareerForm />
           </div>
         </section>
+        <img className="team-statement-logo" src="/brand/logo.png" width="300" height="150" alt="RELSYM — Reliable Platform for Reliability Simulation" />
       </div>
     </>
   );

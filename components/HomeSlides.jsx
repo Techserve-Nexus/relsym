@@ -8,10 +8,10 @@ const PPAR = [
 ];
 
 const TECHNOLOGY_TOOLS = [
-  ['MCAT', 'MOS Capacitor Analysis Tool'],
-  ['BAT', 'BTI Analysis Tool'],
+  ['MCAT', 'Metal-Oxide-Semiconductor (MOS) Capacitor Analysis Tool'],
+  ['BAT', 'Bias Temperature Instability (BTI) Analysis Tool'],
   ['HCAT', 'Hot Carrier Analysis Tool'],
-  ['OSSAT', 'Off State Stress Analysis Tool'],
+  ['OSSAT', 'Off-State Stress Analysis Tool'],
 ];
 
 const LIFECYCLE = [
@@ -77,45 +77,44 @@ function SlideHeading({ eyebrow, title }) {
   );
 }
 
-function ProductColumn({ title, subtitle, tools, extraTool, focuses, benefits, useCases, className }) {
+function ProductColumn({ title, icon, toolsLabel, tools, focuses, benefits, useCases }) {
   return (
-    <article className={`product-panel ${className}`}>
+    <article className="product-panel">
       <div className="product-panel-heading">
-        <span className="eyebrow">{title}</span>
-        <p>{subtitle}</p>
+        <span className="product-icon" aria-hidden="true">{icon}</span>
+        <div>
+          <h3>{title}</h3>
+          <p>Physics-based models</p>
+        </div>
       </div>
       <div className="product-panel-content">
-        {tools ? (
-          <div className="product-tools">
-            <span className="mini-label">{className === 'technology-panel' ? 'DATA ANALYSIS TOOLS' : 'SIMULATION TOOL'}</span>
-            <div className="tool-list">
-              {tools.map(([name, description]) => (
-                <div className="tool-item" key={name}>
-                  <strong>{name}</strong>
-                  {description ? <span>{description}</span> : null}
-                </div>
-              ))}
-            </div>
-            {extraTool ? <div className="extra-tool">{extraTool}</div> : null}
+        <div className="product-tools">
+          <span className="mini-label">{toolsLabel}</span>
+          <div className="product-tool-list">
+            {tools.map(([name, description]) => (
+              <div className="product-tool-row" key={name}>
+                <strong>{name}</strong>
+                <span>{description}</span>
+              </div>
+            ))}
           </div>
-        ) : null}
+        </div>
         {focuses ? (
           <div className="product-focus">
             {focuses.map((item) => <span key={item}>{item}</span>)}
           </div>
         ) : null}
-        <div className="product-outcomes">
-          <div>
-            <span className="mini-label">BENEFITS</span>
-            <strong>{benefits[0]}</strong>
-            {benefits.slice(1).map((benefit) => <span key={benefit}>{benefit}</span>)}
-          </div>
-          <div>
-            <span className="mini-label">USE CASES</span>
+        {useCases.map(({ label, items }) => (
+          <div className="product-use-case" key={label}>
+            <span className="mini-label">{label}</span>
             <div className="use-case-list">
-              {useCases.map((useCase) => <span key={useCase}>{useCase}</span>)}
+              {items.map((item) => <span key={item}>{item}</span>)}
             </div>
           </div>
+        ))}
+        <div className="product-benefits">
+          <span className="mini-label">BENEFITS</span>
+          <ul>{benefits.map((benefit) => <li key={benefit}>{benefit}</li>)}</ul>
         </div>
       </div>
     </article>
@@ -131,24 +130,7 @@ export default function HomeSlides() {
             <span className="home-tagline">Reliable Platform for Reliability Simulation™</span>
             <h1>Multi-Scale Reliability Simulation Platform</h1>
             <p>Semiconductor CMOS Technology and Design</p>
-            <div className="home-title-actions">
-              <Link className="button" href="#market-solutions">Explore solutions <span aria-hidden="true">↗</span></Link>
-              <Link className="home-hero-secondary" href="#problem-definition">See the challenge <span aria-hidden="true">↓</span></Link>
-            </div>
           </div>
-          <figure className="home-hero-photo">
-            <img
-              src="/images/circuit-board.jpg"
-              width="1400"
-              height="933"
-              alt="Close-up of a semiconductor chip mounted on a circuit board."
-            />
-            <span className="home-photo-label"><i aria-hidden="true" /> DEVICE PHYSICS × CIRCUIT AGING</span>
-            <figcaption>
-              <span>RELIABILITY, BUILT INTO THE DESIGN</span>
-              <strong>From transistor to system.</strong>
-            </figcaption>
-          </figure>
         </div>
       </section>
 
@@ -260,24 +242,31 @@ export default function HomeSlides() {
 
       <section className="home-slide wrap">
         <SlideHeading eyebrow="SOFTWARE PRODUCTS" title="Software Products" />
+        <p className="products-intro">
+          RELSYM offers two families of physics-based tools. Its Technology Solutions help fabs extract real insight from reliability test data, while its Design Solutions bring accurate, workload-aware aging into existing Process Design Kit (PDK) and Electronic Design Automation (EDA) flows for fabless teams.
+        </p>
         <div className="products-grid">
           <ProductColumn
             title="Technology Solutions"
-            subtitle="Physics-based models"
+            icon="▥"
+            toolsLabel="DATA ANALYSIS TOOLS"
             tools={TECHNOLOGY_TOOLS}
-            extraTool="Fabless – Aging Signoff Calculator"
-            benefits={['Fab ecosystem plugin', 'ML-assisted process learning', 'Increased test coverage']}
-            useCases={['Tech. development', 'PDK', 'Line monitor']}
-            className="technology-panel"
+            useCases={[
+              { label: 'USE CASES (FABS)', items: ['Technology development', 'PDK', 'Line monitor'] },
+              { label: 'USE CASES (FABLESS)', items: ['Physics-based Aging Signoff Calculator'] },
+            ]}
+            benefits={['Fab ecosystem plugin', 'Machine Learning (ML)-assisted process learning', 'Increased test coverage']}
           />
           <ProductColumn
             title="Design Solutions"
-            subtitle="Physics-based, PDK & EDA compatible"
+            icon="▦"
+            toolsLabel="SIMULATION TOOL"
             tools={ [['CARAT', 'Circuit Aging Reliability Analysis Tool']] }
-            focuses={['Digital', 'Custom Mixed Signal (MS)', 'Library', 'Aging sensors', 'Real-life mission profiles', 'PDK & EDA compatible']}
+            focuses={['Digital', 'Custom Mixed Signal (MS)', 'Library characterization', 'Aging sensors', 'Real-life mission profiles', 'PDK & EDA compatible']}
+            useCases={[
+              { label: 'USE CASES', items: ['Design', 'Signoff', 'Debug', 'Design Technology Co-Optimization (DTCO)', 'Design for Reliability (DFR)'] },
+            ]}
             benefits={['Design ecosystem plugin', 'ML-assisted scale-up analysis', 'Saves margins and failures']}
-            useCases={['Design', 'Signoff', 'Debug', 'Design Technology Co-Optimization (DTCO)', 'Design for Reliability (DFR)']}
-            className="design-panel"
           />
         </div>
       </section>
