@@ -5,10 +5,20 @@ import chapters from '@/lib/chapters.json';
 
 export const metadata = { title: 'DTCO' };
 
+const NAV_ITEMS = [
+  { id: 's25', label: 'PPA vs PPAR' },
+  { id: 's26', label: 'Pre-Silicon' },
+  { id: 's27', label: 'TCAD → CARAT' },
+  { id: 's28', label: 'Ranking' },
+  { id: 's29', label: 'How to Start' },
+  { id: 's30', label: 'Summary' },
+];
+
 export default function Page() {
   return (
     <Chapters
       items={chapters.dtco}
+      navItems={NAV_ITEMS}
       customSections={{
         s25: DtcoSections,
         s26: DtcoSections,
@@ -16,12 +26,19 @@ export default function Page() {
         s28: DtcoSections,
         s30: DtcoSections,
       }}
+      cta={{
+        title: 'Optimize PPAR before the first wafer is taped out.',
+        text: 'Benchmark RELSYM on one open technology decision using your existing TCAD and early device data.',
+      }}
       banner={
         <PageBanner
           eyebrow="DESIGN TECHNOLOGY CO-OPTIMIZATION"
           title="DTCO"
-          text="Design Technology Co-Optimization still adds reliability only after silicon."
+          text="Design Technology Co-Optimization still adds reliability only after silicon. Bring calibrated aging physics into the loop on day one."
           variant="dtco"
+          image="/images/hero-dtco.svg"
+          imageAlt="Pre-silicon TCAD to CARAT to PPAR co-optimization diagram"
+          highlights={['PPA → PPAR', 'Pre-Silicon Ranking', 'TCAD → BAT/HCAT/OSSAT → CARAT']}
         />
       }
     />

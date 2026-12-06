@@ -4,9 +4,14 @@ function SectionFrame({ id, title, intro, lead, description, children, className
   return (
     <section className={`web-section fabless-section ${className}`} id={id} aria-labelledby={`${id}-title`}>
       <h2 id={`${id}-title`}>{title}</h2>
-      {intro ? <p className="section-intro">{intro}</p> : null}
-      {lead ? <p className="fabless-lead">{lead}</p> : null}
-      {description ? <p className="fabless-description">{description}</p> : null}
+      {lead ? <p className="section-lead-box">{lead}</p> : null}
+      {description ? <p className="section-subdesc">{description}</p> : null}
+      {intro ? (
+        <details className="context-toggle">
+          <summary>Engineering context</summary>
+          <p>{intro}</p>
+        </details>
+      ) : null}
       {children}
     </section>
   );

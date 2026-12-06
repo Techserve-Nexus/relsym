@@ -1,15 +1,59 @@
+'use client';
+
 import Link from 'next/link';
+import { useState } from 'react';
+import Cta from '@/components/Cta';
+import ReliabilityIcon from '@/components/ReliabilityIcon';
+import SectionNav from '@/components/SectionNav';
+
+const HOME_NAV = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'problem-definition', label: 'Problem' },
+  { id: 'products', label: 'Products' },
+  { id: 'lifecycle', label: 'Lifecycle' },
+  { id: 'advantage', label: 'Advantage' },
+];
+
+const ARCH_LAYERS = [
+  {
+    id: 'device',
+    step: '01 DEVICE',
+    label: 'Physics Layer',
+    title: 'Calibrated Device-Aging Analytics',
+    desc: 'Separate convoluted BTI, Hot Carrier, and off-state degradation mechanisms from sparse, delayed test data.',
+    chips: ['MCAT', 'BAT', 'HCAT', 'OSSAT', 'Delay Correction', 'EOL / VAF / EA'],
+    link: { href: '/fabs', text: 'Explore Fab Solutions ↗' },
+  },
+  {
+    id: 'circuit',
+    step: '02 CIRCUIT',
+    label: 'Simulation Layer',
+    title: 'Workload-Aware Circuit Aging (CARAT)',
+    desc: 'Replay real toggle/static activity history, stress/recovery, and DVFS profiles across SPICE and gate-level flows.',
+    chips: ['CARAT', 'PDK & EDA Compatible', 'Custom MS', 'Digital STA', 'Mission Profiles'],
+    link: { href: '/fabless', text: 'Explore Fabless Solutions ↗' },
+  },
+  {
+    id: 'ppar',
+    step: '03 SIGNOFF',
+    label: 'PPAR Decision',
+    title: 'Physics-Set Margins Before Silicon',
+    desc: 'Replace blanket guardbands with targeted margins—optimizing Power, Performance, Area, and Reliability together.',
+    chips: ['Pre-Silicon DTCO', 'Targeted Guardbands', 'Lower Field Risk', 'Optimal PPA'],
+    link: { href: '/dtco', text: 'Explore DTCO Solutions ↗' },
+  },
+];
 
 const PPAR = [
-  { letter: 'P', icon: '⚡', name: 'Power', definition: 'How much it consumes to execute a task', direction: '▼ Lower is better' },
-  { letter: 'P', icon: '↗', name: 'Performance', definition: 'How fast it can execute a task', direction: '▲ Higher is better' },
-  { letter: 'A', icon: '▦', name: 'Area', definition: 'Chip size, cost and yield', direction: '▼ Size & cost   ▲ Yield' },
-  { letter: 'R', icon: '!', name: 'Reliability', definition: 'How long it can perform before failing', direction: '▲ Longer is better' },
+  { letter: 'P', name: 'Power', definition: 'Energy consumed to execute a task', direction: '▼ Lower is better', highlight: false },
+  { letter: 'P', name: 'Performance', definition: 'How fast it can execute a task', direction: '▲ Higher is better', highlight: false },
+  { letter: 'A', name: 'Area', definition: 'Chip size, wafer cost and yield', direction: '▼ Size  ▲ Yield', highlight: false },
+  { letter: 'R', name: 'Reliability', definition: 'How long it performs before failing', direction: '▲ Longer is better', highlight: true },
 ];
 
 const TECHNOLOGY_TOOLS = [
-  ['MCAT', 'Metal-Oxide-Semiconductor (MOS) Capacitor Analysis Tool'],
-  ['BAT', 'Bias Temperature Instability (BTI) Analysis Tool'],
+  ['MCAT', 'MOS Capacitor Analysis Tool'],
+  ['BAT', 'BTI Analysis Tool'],
   ['HCAT', 'Hot Carrier Analysis Tool'],
   ['OSSAT', 'Off-State Stress Analysis Tool'],
 ];
@@ -26,22 +70,45 @@ const LIFECYCLE = [
     stage: 'Technology Development',
     input: 'Transistor data',
     tools: 'BAT · HCAT · OSSAT',
-    features: ['Measurement artifact correction', 'Decomposition of convoluted aging sub-mechanisms', 'Process impact root-cause analysis'],
-    value: ['Reliability parameters correlated to fab process', 'ML-assisted process-skew selection', 'Faster learning cycles'],
+    features: [
+      'Measurement artifact correction',
+      'Decomposition of convoluted aging sub-mechanisms',
+      'Process impact root-cause analysis',
+    ],
+    value: [
+      'Reliability parameters correlated to fab process',
+      'ML-assisted process-skew selection',
+      'Faster learning cycles',
+    ],
   },
   {
     stage: 'Production Monitoring',
     input: 'Transistor data',
     tools: 'BAT · HCAT · OSSAT',
-    features: ['Measurement artifact correction', 'Sub-mechanism identification (reference from development)', 'Quick feedback on excursion root cause'],
-    value: ['Higher test throughput / coverage', 'Direct pointer to drifted processes', 'Less line down time'],
+    features: [
+      'Measurement artifact correction',
+      'Sub-mechanism identification (reference from development)',
+      'Quick feedback on excursion root cause',
+    ],
+    value: [
+      'Higher test throughput / coverage',
+      'Direct pointer to drifted processes',
+      'Less line down time',
+    ],
   },
   {
     stage: 'Circuit Design',
     input: 'Circuit simulation',
     tools: 'CARAT',
-    features: ['Functional aging: accurate pin-to-pin delay degradation', 'Handles dynamic toggle / static, turbo / throttle profiles'],
-    value: ['Lower guardband margin (timing, power)', 'Less overdesign (area)', 'Prevents field-failure risk'],
+    features: [
+      'Functional aging: accurate pin-to-pin delay degradation',
+      'Handles dynamic toggle / static, turbo / throttle profiles',
+    ],
+    value: [
+      'Lower guardband margin (timing, power)',
+      'Less overdesign (area)',
+      'Prevents field-failure risk',
+    ],
   },
 ];
 
@@ -53,8 +120,8 @@ const ADVANTAGES = [
   },
   {
     topic: 'Process feedback',
-    traditional: ['No link from failures to process', 'High cost'],
-    relsym: ['ML-assisted process feedback', 'Saves cost'],
+    traditional: ['No link from failures to process', 'High wafer cost'],
+    relsym: ['ML-assisted process feedback', 'Saves development cost'],
   },
   {
     topic: 'Testing',
@@ -68,277 +135,476 @@ const ADVANTAGES = [
   },
 ];
 
-function SlideHeading({ eyebrow, title }) {
-  return (
-    <div className="slide-heading">
-      <span className="eyebrow">{eyebrow}</span>
-      <h2>{title}</h2>
-    </div>
-  );
-}
-
-function ProductColumn({ title, icon, toolsLabel, tools, focuses, benefits, useCases, benefitsBetweenUseCases = false }) {
-  const benefitsBlock = (
-    <div className="product-benefits" key="benefits">
-      <span className="mini-label">BENEFITS</span>
-      <ul>{benefits.map((benefit) => <li key={benefit}>{benefit}</li>)}</ul>
-    </div>
-  );
-
-  return (
-    <article className="product-panel">
-      <div className="product-panel-heading">
-        <span className="product-icon" aria-hidden="true">{icon}</span>
-        <div>
-          <h3>{title}</h3>
-          <p>Physics-based models</p>
-        </div>
-      </div>
-      <div className="product-panel-content">
-        <div className="product-tools">
-          <span className="mini-label">{toolsLabel}</span>
-          <div className="product-tool-list">
-            {tools.map(([name, description]) => (
-              <div className="product-tool-row" key={name}>
-                <strong>{name}</strong>
-                <span>{description}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-        {focuses ? (
-          <div className="product-focus">
-            {focuses.map((item) => <span key={item}>{item}</span>)}
-          </div>
-        ) : null}
-        {useCases.flatMap(({ label, items }, index) => {
-          const itemsBlock = (
-            <div className="product-use-case" key={label}>
-              <span className="mini-label">{label}</span>
-              <div className="use-case-list">
-                {items.map((item) => <span key={item}>{item}</span>)}
-              </div>
-            </div>
-          );
-          return benefitsBetweenUseCases && index === 0 ? [itemsBlock, benefitsBlock] : [itemsBlock];
-        })}
-        {!benefitsBetweenUseCases ? benefitsBlock : null}
-      </div>
-    </article>
-  );
-}
-
 export default function HomeSlides() {
+  const [activeLayer, setActiveLayer] = useState(0);
+  const [productTab, setProductTab] = useState('tech');
+  const [lifecycleIdx, setLifecycleIdx] = useState(0);
+
+  const currentLayer = ARCH_LAYERS[activeLayer];
+  const currentStage = LIFECYCLE[lifecycleIdx];
+
   return (
     <div className="home-slides">
-      <section className="home-title-slide">
-        <div className="wrap home-title-layout">
-          <div className="home-title-copy">
-            <span className="home-tagline">Reliable Platform for Reliability Simulation™</span>
+      <section className="home-hero">
+        <div className="wrap home-hero-grid">
+          <div>
+            <div className="hero-badge-row">
+              <span className="hero-pill"><i aria-hidden="true" />IIT Bombay Spinout</span>
+              <span className="hero-pill">25+ Years Research</span>
+            </div>
             <h1>Multi-Scale Reliability Simulation Platform</h1>
-            <p>Semiconductor CMOS Technology and Design</p>
+            <p className="home-hero-sub">
+              Predict transistor aging from device physics to circuit signoff—unlocking higher performance, lower power, and fewer wafer turns for Semiconductor CMOS Technology and Design.
+            </p>
+            <div className="hero-cta-row">
+              <a className="button" href="#products">Explore Platform</a>
+              <Link className="button outline" href="/about#contact">Talk to RELSYM ↗</Link>
+            </div>
+            <div className="hero-vertical-links">
+              <span>Built for:</span>
+              <Link href="/fabs">Fabs ↗</Link>
+              <Link href="/fabless">Fabless ↗</Link>
+              <Link href="/dtco">DTCO ↗</Link>
+            </div>
+          </div>
+
+          <aside className="hero-arch-card" aria-label="Interactive multi-scale physics engine overview">
+            <div className="hero-arch-header">
+              <span>PHYSICS → CIRCUIT ENGINE</span>
+              <small>Tap layer to inspect</small>
+            </div>
+            <div className="hero-arch-tabs" role="tablist" aria-label="Architecture layers">
+              {ARCH_LAYERS.map((layer, index) => (
+                <button
+                  key={layer.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeLayer === index}
+                  className={`hero-arch-tab${activeLayer === index ? ' is-active' : ''}`}
+                  onClick={() => setActiveLayer(index)}
+                >
+                  <span>{layer.step}</span>
+                  <strong>{layer.label}</strong>
+                </button>
+              ))}
+            </div>
+            <div className="hero-arch-panel" role="tabpanel">
+              <h3>{currentLayer.title}</h3>
+              <p>{currentLayer.desc}</p>
+              <div className="hero-arch-chips">
+                {currentLayer.chips.map((chip) => (
+                  <span key={chip}>{chip}</span>
+                ))}
+              </div>
+              <div className="hero-arch-footer">
+                <span>Reliable Platform for Reliability Simulation™</span>
+                <Link href={currentLayer.link.href}>{currentLayer.link.text}</Link>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section className="proof-strip" aria-label="RELSYM key highlights">
+        <div className="wrap proof-grid">
+          <div className="proof-item">
+            <strong>25+ Years</strong>
+            <span>Reliability physics research at EE, IIT Bombay</span>
+          </div>
+          <div className="proof-item">
+            <strong>5 Tools</strong>
+            <span>MCAT, BAT, HCAT, OSSAT &amp; CARAT</span>
+          </div>
+          <div className="proof-item">
+            <strong>3 Verticals</strong>
+            <span>Fabs, Fabless Design &amp; Pre-Silicon DTCO</span>
+          </div>
+          <div className="proof-item">
+            <strong>SINE Incubated</strong>
+            <span>RELSYM Solutions Pvt. Ltd. · VC Funded</span>
           </div>
         </div>
       </section>
 
-      <section className="home-slide company-overview wrap">
-        <SlideHeading eyebrow="COMPANY OVERVIEW" title="Predicting Chip Aging Before It Causes Failures" />
-        <p className="company-overview-lead">
-          Two forces are reshaping semiconductor design. The Artificial Intelligence (AI) boom demands faster, more energy-efficient computing, while vehicles are becoming computers on wheels, with chips that must work flawlessly for well over a decade in harsh conditions. Yet the billions of transistors inside every chip age under heat and electrical stress, which can degrade performance and trigger failures years after deployment.
-        </p>
-        <aside className="overview-question">
-          <span>THE QUESTION BEHIND RELSYM</span>
-          <strong>What if engineers could predict these weaknesses before they become failures, and unlock more performance while using less power?</strong>
-        </aside>
-        <div className="company-overview-copy">
-          <p>
-            RELSYM Solutions Pvt. Ltd. was co-founded by Prof. Souvik Mahapatra and Sahana Mukherjee. Spun out of Prof. Mahapatra’s research at the Indian Institute of Technology (IIT) Bombay and incubated at the Society for Innovation and Entrepreneurship (SINE), IIT Bombay, the company translates more than 25 years of research into software that analyzes transistor aging and identifies emerging reliability risks.
-          </p>
-          <p>
-            Chips need safety margins large enough to operate reliably over their lifetime, but not so large that performance is held back. Over-conservative designs leave computing power untapped; aggressive designs risk early degradation. AI chips push margins down to save power, while automotive chips push them up to guarantee safety over a long life. Both need margins set by physics, not guesswork. More accurate margins can also reduce power consumption across energy-hungry AI data centers.
-          </p>
-        </div>
-        <div className="overview-markets" id="market-solutions">
-          <h3>RELSYM’s physics-based engine serves the whole industry</h3>
-          <div className="overview-market-grid">
-            <Link href="/fabs" className="overview-market-card">
-              <span className="overview-market-copy">
-                <strong>FABS</strong>
-                <span>Deeper insight into degradation mechanisms for process qualification.</span>
-                <b>Explore Fabs <i aria-hidden="true">↗</i></b>
-              </span>
-            </Link>
-            <Link href="/fabless" className="overview-market-card">
-              <span className="overview-market-copy">
-                <strong>FABLESS</strong>
-                <span>Workload-aware aging analysis for design teams.</span>
-                <b>Explore Fabless <i aria-hidden="true">↗</i></b>
-              </span>
-            </Link>
-            <Link href="/dtco" className="overview-market-card">
-              <span className="overview-market-copy">
-                <strong>DTCO</strong>
-                <span>Reliability brought into Design Technology Co-Optimization before silicon.</span>
-                <b>Explore DTCO <i aria-hidden="true">↗</i></b>
-              </span>
-            </Link>
-          </div>
-        </div>
-      </section>
+      <SectionNav items={HOME_NAV} label="Sections" />
 
-      <section className="home-slide problem-slide" id="problem-definition">
+      <section className="home-section" id="overview">
         <div className="wrap">
-          <SlideHeading eyebrow="THE CHALLENGE" title="Problem Definition" />
-          <p className="problem-intro">
-            Every chip is judged on Power, Performance, Area and Reliability. As node gains shrink and AI / High-Performance Computing (HPC) pushes chips harder, treating reliability as an afterthought—covered by blanket guardbands—costs customers more in lost PPA and field-failure risk.
-          </p>
-          <h3 className="problem-requirements-title">Requirements of a Complementary Metal-Oxide-Semiconductor (CMOS) chip</h3>
-          <div className="ppar-grid">
+          <div className="section-header">
+            <span className="eyebrow">COMPANY OVERVIEW</span>
+            <h2>Predicting Chip Aging Before It Causes Failures</h2>
+            <p>
+              AI demands faster, lower-power compute while automotive chips must run safely for over a decade. RELSYM replaces guesswork guardbands with calibrated physics.
+            </p>
+          </div>
+
+          <div className="overview-grid">
+            <div className="question-card">
+              <span className="eyebrow">THE QUESTION BEHIND RELSYM</span>
+              <p>
+                What if engineers could predict transistor weaknesses before they become failures—and unlock more performance while using less power?
+              </p>
+              <div className="question-pillars">
+                <div>
+                  <strong>AI &amp; Data Centers</strong>
+                  <span>Cut over-conservative margins to boost speed &amp; lower power</span>
+                </div>
+                <div>
+                  <strong>Automotive &amp; Harsh</strong>
+                  <span>Guarantee multi-decade safety without blind overdesign</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div className="overview-summary-cards">
+                <article className="overview-fact-card">
+                  <span className="overview-fact-badge">01</span>
+                  <div>
+                    <h3>IIT Bombay Deep-Tech Spinout</h3>
+                    <p>Co-founded by Prof. Souvik Mahapatra and Sahana Mukherjee; incubated at SINE, IIT Bombay.</p>
+                  </div>
+                </article>
+                <article className="overview-fact-card">
+                  <span className="overview-fact-badge">02</span>
+                  <div>
+                    <h3>Physics-Set Safety Margins</h3>
+                    <p>Replaces empirical blanket guardbands with mechanism-level aging analysis across real workloads.</p>
+                  </div>
+                </article>
+                <article className="overview-fact-card">
+                  <span className="overview-fact-badge">03</span>
+                  <div>
+                    <h3>Fits Existing Fab &amp; EDA Flows</h3>
+                    <p>Plugs directly into foundry reliability labs, SPICE netlists, PDKs, and digital timing signoff.</p>
+                  </div>
+                </article>
+              </div>
+
+              <details className="research-expand">
+                <summary>Read full research &amp; company background</summary>
+                <div className="research-expand-body">
+                  <p>
+                    RELSYM Solutions Pvt. Ltd. translates more than 25 years of semiconductor reliability research from Prof. Mahapatra’s group at IIT Bombay into production software that analyzes transistor aging and emerging reliability risks.
+                  </p>
+                  <p>
+                    Over-conservative designs leave computing power untapped; aggressive designs risk early degradation. AI chips push margins down to save power, while automotive chips push them up for long-term safety. Both require margins set by physics rather than guesswork.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <div className="market-cards" id="market-solutions">
+            <Link href="/fabs" className="market-card">
+              <div className="market-card-top">
+                <span className="market-card-tag">FABS · FOUNDRY · IDM</span>
+                <span className="market-card-icon"><ReliabilityIcon name="layers" /></span>
+              </div>
+              <h3>Fabs</h3>
+              <p>Separate overlapping degradation mechanisms for faster process learning and monitoring.</p>
+              <span className="market-card-cta">Explore Fabs ↗</span>
+            </Link>
+            <Link href="/fabless" className="market-card is-fabless">
+              <div className="market-card-top">
+                <span className="market-card-tag">FABLESS · CHIP DESIGN</span>
+                <span className="market-card-icon"><ReliabilityIcon name="trend" /></span>
+              </div>
+              <h3>Fabless</h3>
+              <p>Workload-aware circuit aging with CARAT across real mission profiles and DVFS.</p>
+              <span className="market-card-cta">Explore Fabless ↗</span>
+            </Link>
+            <Link href="/dtco" className="market-card is-dtco">
+              <div className="market-card-top">
+                <span className="market-card-tag">PRE-SILICON DTCO</span>
+                <span className="market-card-icon"><ReliabilityIcon name="flow" /></span>
+              </div>
+              <h3>DTCO</h3>
+              <p>Bring reliability into Design Technology Co-Optimization before the first wafer.</p>
+              <span className="market-card-cta">Explore DTCO ↗</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="home-section is-tinted" id="problem-definition">
+        <div className="wrap">
+          <div className="section-header">
+            <span className="eyebrow">THE CHALLENGE</span>
+            <h2>Problem Definition: From PPA to PPAR</h2>
+            <p>
+              Treating reliability as a post-design afterthought—covered by blanket guardbands—costs teams performance, power, area, and field safety.
+            </p>
+          </div>
+
+          <div className="ppar-cards">
             {PPAR.map((item) => (
-              <article className={`ppar-item ppar-${item.name.toLowerCase()}`} key={item.name}>
-                <span className="ppar-letter" aria-hidden="true">{item.icon}</span>
-                <div>
-                  <h3>{item.name} <span>({item.letter})</span></h3>
-                  <p>{item.definition}</p>
-                  <strong>{item.direction}</strong>
+              <article className={`ppar-card-box${item.highlight ? ' is-highlight' : ''}`} key={item.name}>
+                <div className="ppar-card-head">
+                  <span className="ppar-badge" aria-hidden="true">{item.letter}</span>
+                  <h3>{item.name}</h3>
                 </div>
+                <p>{item.definition}</p>
+                <strong>{item.direction}</strong>
               </article>
             ))}
           </div>
-          <div className="problem-flow">
-            <h3 className="problem-flow-heading">What’s changing</h3>
-            <div className="problem-change-grid">
-              <article>
-                <span className="problem-flow-icon" aria-hidden="true">↗</span>
-                <div>
-                  <h4>Advanced nodes</h4>
-                  <ul><li>Shrinking performance / power gains</li><li>Rising wafer price</li></ul>
-                </div>
-              </article>
-              <article>
-                <span className="problem-flow-icon" aria-hidden="true">▤</span>
-                <div>
-                  <h4>AI / HPC demand</h4>
-                  <ul><li>Reverse supply-voltage scaling</li><li>Thermal issues</li></ul>
-                </div>
-              </article>
-            </div>
-            <span className="problem-flow-arrow" aria-hidden="true">▼</span>
-            <article className="problem-traditional">
-              <span className="mini-label">TRADITIONAL APPROACH</span>
-              <h3>Optimize for PPA</h3>
-              <p>Reliability is an afterthought, managed by guardbands.</p>
+
+          <div className="causal-chain">
+            <article className="causal-box">
+              <span className="mini-label">01 · WHAT&apos;S CHANGING</span>
+              <h4>Advanced Nodes &amp; AI/HPC Stress</h4>
+              <ul className="causal-pills">
+                <li>Shrinking PPA gains</li>
+                <li>Rising wafer prices</li>
+                <li>Reverse Vdd scaling</li>
+                <li>Thermal density</li>
+              </ul>
             </article>
-            <span className="problem-flow-arrow" aria-hidden="true">▼</span>
-            <div className="problem-outcome-grid">
-              <article className="problem-penalty">
-                <span className="mini-label">PENALTY</span>
-                <h3>Lost design margin</h3>
-                <p>Performance, power and area lost to blanket guardbands.</p>
-                <ul><li>Larger cells</li><li>Extra timing slack</li><li>Slower clocks</li><li>Higher voltage</li></ul>
+
+            <article className="causal-box is-warn">
+              <span className="mini-label">02 · TRADITIONAL APPROACH</span>
+              <h4>Optimize for PPA Only</h4>
+              <p style={{ margin: 0, fontSize: '13.5px', color: 'var(--ink-soft)' }}>
+                Reliability is treated as an afterthought, patched late with blanket guardbands.
+              </p>
+            </article>
+
+            <div className="causal-subgrid">
+              <article className="causal-box is-warn">
+                <span className="mini-label">03 · PENALTY</span>
+                <h4>Lost Design Margin</h4>
+                <ul className="causal-pills">
+                  <li>Larger cells</li>
+                  <li>Extra slack</li>
+                  <li>Slower clocks</li>
+                  <li>Higher voltage</li>
+                </ul>
               </article>
-              <article className="problem-risk">
-                <span className="mini-label">RISK</span>
-                <h3>Field failure</h3>
-                <p>Failure in the field, product returns.</p>
+              <article className="causal-box is-risk">
+                <span className="mini-label">04 · BUSINESS RISK</span>
+                <h4>Field Failures &amp; Returns</h4>
+                <p style={{ margin: 0, fontSize: '13.5px', color: 'var(--ink-soft)' }}>
+                  Hidden aging risk surfaces years after deployment.
+                </p>
               </article>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="home-slide wrap">
-        <SlideHeading eyebrow="RELSYM SOLUTIONS" title="Software Products" />
-        <p className="products-intro">
-          RELSYM offers two families of physics-based tools. Its Technology Solutions help fabs extract real insight from reliability test data, while its Design Solutions bring accurate, workload-aware aging into existing Process Design Kit (PDK) and Electronic Design Automation (EDA) flows for fabless teams.
-        </p>
-        <div className="products-grid">
-          <ProductColumn
-            title="Technology Solutions"
-            icon="▥"
-            toolsLabel="DATA ANALYSIS TOOLS"
-            tools={TECHNOLOGY_TOOLS}
-            useCases={[
-              { label: 'USE CASES (FABS)', items: ['Technology development', 'PDK', 'Line monitor'] },
-              { label: 'USE CASES (FABLESS)', items: ['Physics-based Aging Signoff Calculator'] },
-            ]}
-            benefits={['Fab ecosystem plugin', 'Machine Learning (ML)-assisted process learning', 'Increased test coverage']}
-            benefitsBetweenUseCases
-          />
-          <ProductColumn
-            title="Design Solutions"
-            icon="▦"
-            toolsLabel="SIMULATION TOOL"
-            tools={ [['CARAT', 'Circuit Aging Reliability Analysis Tool']] }
-            focuses={['Digital', 'Custom Mixed Signal (MS)', 'Library characterization', 'Aging sensors', 'Real-life mission profiles', 'PDK & EDA compatible']}
-            useCases={[
-              { label: 'USE CASES', items: ['Design', 'Signoff', 'Debug', 'Design Technology Co-Optimization (DTCO)', 'Design for Reliability (DFR)'] },
-            ]}
-            benefits={['Design ecosystem plugin', 'ML-assisted scale-up analysis', 'Saves margins and failures']}
-          />
+      <section className="home-section" id="products">
+        <div className="wrap">
+          <div className="section-header">
+            <span className="eyebrow">RELSYM SOLUTIONS</span>
+            <h2>Software Products</h2>
+            <p>
+              Two physics-based software families: Technology Solutions for fab data intelligence and Design Solutions for PDK/EDA-compatible circuit aging.
+            </p>
+          </div>
+
+          <div className="product-switcher" role="tablist" aria-label="Product family filter on mobile">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={productTab === 'tech'}
+              className={`product-switch-btn${productTab === 'tech' ? ' is-active' : ''}`}
+              onClick={() => setProductTab('tech')}
+            >
+              Technology Solutions (4 Tools)
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={productTab === 'design'}
+              className={`product-switch-btn${productTab === 'design' ? ' is-active' : ''}`}
+              onClick={() => setProductTab('design')}
+            >
+              Design Solutions (CARAT)
+            </button>
+          </div>
+
+          <div className="products-dual">
+            <article className={`product-card${productTab !== 'tech' ? ' is-hidden-mobile' : ''}`}>
+              <div className="product-card-head">
+                <span className="product-card-icon" aria-hidden="true">▥</span>
+                <div>
+                  <h3>Technology Solutions</h3>
+                  <span>Physics-based data analysis tools</span>
+                </div>
+              </div>
+              <span className="mini-label">DATA ANALYSIS TOOLS</span>
+              <div className="tool-chips-grid">
+                {TECHNOLOGY_TOOLS.map(([name, desc]) => (
+                  <div className="tool-chip-row" key={name}>
+                    <strong>{name}</strong>
+                    <span>{desc}</span>
+                  </div>
+                ))}
+              </div>
+              <span className="mini-label">USE CASES (FABS &amp; FABLESS)</span>
+              <div className="tag-cloud" style={{ marginBottom: 14 }}>
+                <span>Technology development</span>
+                <span>PDK</span>
+                <span>Line monitor</span>
+                <span>Aging Signoff Calculator</span>
+              </div>
+              <span className="mini-label">BENEFITS</span>
+              <ul className="benefit-list">
+                <li>Fab ecosystem plugin</li>
+                <li>Machine Learning (ML)-assisted process learning</li>
+                <li>Increased test coverage</li>
+              </ul>
+            </article>
+
+            <article className={`product-card${productTab !== 'design' ? ' is-hidden-mobile' : ''}`}>
+              <div className="product-card-head">
+                <span className="product-card-icon" aria-hidden="true">▦</span>
+                <div>
+                  <h3>Design Solutions</h3>
+                  <span>Physics-based circuit aging simulation</span>
+                </div>
+              </div>
+              <span className="mini-label">SIMULATION TOOL</span>
+              <div className="tool-chips-grid">
+                <div className="tool-chip-row">
+                  <strong>CARAT</strong>
+                  <span>Circuit Aging Reliability Analysis Tool</span>
+                </div>
+              </div>
+              <span className="mini-label">COVERAGE &amp; COMPATIBILITY</span>
+              <div className="tag-cloud" style={{ marginBottom: 14 }}>
+                <span>Digital</span>
+                <span>Custom Mixed Signal (MS)</span>
+                <span>Library characterization</span>
+                <span>Aging sensors</span>
+                <span>Real-life mission profiles</span>
+                <span>PDK &amp; EDA compatible</span>
+              </div>
+              <span className="mini-label">USE CASES</span>
+              <div className="tag-cloud" style={{ marginBottom: 14 }}>
+                <span>Design</span>
+                <span>Signoff</span>
+                <span>Debug</span>
+                <span>DTCO</span>
+                <span>DFR</span>
+              </div>
+              <span className="mini-label">BENEFITS</span>
+              <ul className="benefit-list">
+                <li>Design ecosystem plugin</li>
+                <li>ML-assisted scale-up analysis</li>
+                <li>Saves margins and prevents field failures</li>
+              </ul>
+            </article>
+          </div>
         </div>
       </section>
 
-      <section className="home-slide lifecycle-slide">
+      <section className="home-section is-tinted" id="lifecycle">
         <div className="wrap">
-          <SlideHeading eyebrow="SOFTWARE PRODUCTS USE CASES" title="Software Products Use Cases" />
-          <div className="lifecycle-header" aria-hidden="true">
-            <span>LIFECYCLE STAGE</span><span>TOOLS &amp; INPUT</span><span>FEATURES</span><span>VALUE PROPOSITION</span>
+          <div className="section-header">
+            <span className="eyebrow">LIFECYCLE COVERAGE</span>
+            <h2>Software Products Across Every Stage</h2>
+            <p>
+              Select a semiconductor lifecycle stage to inspect inputs, RELSYM tools, capabilities, and engineering value.
+            </p>
           </div>
-          <div className="lifecycle-list">
-            {LIFECYCLE.map((item, index) => (
-              <article className="lifecycle-row" key={item.stage}>
-                <div className="lifecycle-stage">
-                  <span className="lifecycle-number">0{index + 1}</span>
-                  <h3>{item.stage}</h3>
+
+          <div className="lifecycle-tabs" role="tablist" aria-label="Semiconductor lifecycle stages">
+            {LIFECYCLE.map((item, idx) => (
+              <button
+                key={item.stage}
+                type="button"
+                role="tab"
+                aria-selected={lifecycleIdx === idx}
+                className={`lifecycle-tab${lifecycleIdx === idx ? ' is-active' : ''}`}
+                onClick={() => setLifecycleIdx(idx)}
+              >
+                <span>STAGE 0{idx + 1}</span>
+                <strong>{item.stage}</strong>
+              </button>
+            ))}
+          </div>
+
+          <article className="lifecycle-detail-card" role="tabpanel">
+            <div className="lifecycle-meta-box">
+              <span className="mini-label">STAGE 0{lifecycleIdx + 1} · {currentStage.input}</span>
+              <h3>{currentStage.stage}</h3>
+              <span className="lifecycle-tool-badge">{currentStage.tools}</span>
+            </div>
+
+            <div className="lifecycle-col">
+              <h4>Key Capabilities</h4>
+              <ul>
+                {currentStage.features.map((f) => (
+                  <li key={f}>{f}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="lifecycle-col is-value">
+              <h4>Value Proposition</h4>
+              <ul>
+                {currentStage.value.map((v) => (
+                  <li key={v}>{v}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section className="home-section" id="advantage">
+        <div className="wrap">
+          <div className="section-header">
+            <span className="eyebrow">RELSYM ADVANTAGE</span>
+            <h2>Physics-Based vs. Empirical Analysis</h2>
+            <p>
+              How RELSYM transforms root-cause insight, process feedback, test throughput, and design guardbands.
+            </p>
+          </div>
+
+          <div className="advantage-cards">
+            {ADVANTAGES.map((item) => (
+              <article className="advantage-card" key={item.topic}>
+                <div className="advantage-card-title">{item.topic}</div>
+                <div className="advantage-split">
+                  <div className="advantage-side is-trad">
+                    <span>Traditional Empirical</span>
+                    {item.traditional.map((line) => (
+                      <p key={line}>{line}</p>
+                    ))}
+                  </div>
+                  <div className="advantage-side is-relsym">
+                    <span>RELSYM Physics-Based</span>
+                    {item.relsym.map((line) => (
+                      <p key={line}>{line}</p>
+                    ))}
+                  </div>
                 </div>
-                <div className="lifecycle-tools">
-                  <strong>{item.tools}</strong>
-                  <span>{item.input}</span>
-                </div>
-                <ul>{item.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
-                <ul className="lifecycle-value">{item.value.map((value) => <li key={value}>{value}</li>)}</ul>
               </article>
             ))}
           </div>
-        </div>
-      </section>
 
-      <section className="home-slide wrap advantage-slide">
-        <SlideHeading eyebrow="RELSYM SOLUTIONS ADVANTAGE" title="RELSYM Solutions Advantage" />
-        <div className="comparison-table">
-          <div className="comparison-head comparison-topic" aria-hidden="true" />
-          <div className="comparison-head traditional-head">Traditional: empirical analysis</div>
-          <div className="comparison-head relsym-head">RELSYM: physics-based analysis</div>
-          {ADVANTAGES.map((item) => (
-            <div className="comparison-row" key={item.topic}>
-              <h3>{item.topic}</h3>
-              <div className="comparison-cell traditional-cell">
-                {item.traditional.map((line) => <p key={line}>{line}</p>)}
-              </div>
-              <div className="comparison-cell relsym-cell">
-                {item.relsym.map((line) => <p key={line}>{line}</p>)}
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="advantage-outcome" role="region" aria-label="Overall comparison summary">
-          <span className="advantage-outcome-badge">Overall</span>
-          <div className="advantage-outcome-flow">
+          <div className="advantage-outcome" role="region" aria-label="Overall comparison summary">
+            <span className="advantage-outcome-badge">Overall Impact</span>
             <div className="advantage-outcome-side is-traditional">
               <strong className="advantage-outcome-label">Traditional</strong>
-              <span className="advantage-outcome-arrow" aria-hidden="true">→</span>
-              <span className="advantage-outcome-text">High cost, multiple PDK revisions, missed market window</span>
+              <span>High cost, multiple PDK revisions, missed market window</span>
             </div>
             <span className="advantage-outcome-divider" aria-hidden="true">→</span>
             <div className="advantage-outcome-side is-relsym">
               <strong className="advantage-outcome-label">RELSYM</strong>
-              <span className="advantage-outcome-arrow" aria-hidden="true">→</span>
-              <span className="advantage-outcome-text">Lower cost, accurate PDK estimation, faster time to market</span>
+              <span>Lower cost, accurate PDK estimation, faster time to market</span>
             </div>
           </div>
         </div>
       </section>
+
+      <Cta
+        title="Put physics behind your reliability decisions."
+        text="Benchmark RELSYM on your existing reliability data, custom block, or pre-silicon DTCO decision."
+      />
     </div>
   );
 }

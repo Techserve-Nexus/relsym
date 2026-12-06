@@ -2,8 +2,13 @@ function SectionFrame({ id, title, intro, lead, className = '', children }) {
   return (
     <section className={`web-section dtco-section ${className}`} id={id} aria-labelledby={`${id}-title`}>
       <h2 id={`${id}-title`}>{title}</h2>
-      {intro ? <p className="section-intro">{intro}</p> : null}
-      {lead ? <p className="dtco-lead">{lead}</p> : null}
+      {lead ? <p className="section-lead-box">{lead}</p> : null}
+      {intro ? (
+        <details className="context-toggle">
+          <summary>Engineering context</summary>
+          <p>{intro}</p>
+        </details>
+      ) : null}
       {children}
     </section>
   );

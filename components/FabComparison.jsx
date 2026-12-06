@@ -65,13 +65,16 @@ export default function FabComparison() {
     <section className="web-section chapter-8 fab-comparison" id="s8">
       <p className="eyebrow fab-comparison-kicker">FAB RELIABILITY, END TO END</p>
       <h2>What Fabs Need — and How RELSYM Delivers</h2>
-      <p className="section-intro">
-        RELSYM replaces curve-fitting with physics. Fabs get the true root mechanism, reliable lifetime projections from short tests, and one calibrated model that carries learning from pathfinding all the way to production.
-      </p>
-      <p className="fab-comparison-lead">From empirical fitting to physics-based reliability analytics.</p>
-      <p className="fab-comparison-intro">
+      <p className="section-lead-box">From empirical fitting to physics-based reliability analytics.</p>
+      <p className="section-subdesc">
         A physics-based analysis layer on top of existing measurement, TCAD and EDA flows.
       </p>
+      <details className="context-toggle">
+        <summary>Engineering context</summary>
+        <p>
+          RELSYM replaces curve-fitting with physics. Fabs get the true root mechanism, reliable lifetime projections from short tests, and one calibrated model that carries learning from pathfinding all the way to production.
+        </p>
+      </details>
 
       <ol className="fab-comparison-flow" aria-label="How RELSYM adds to existing fab workflows">
         <li><span>EXISTING INPUTS</span><strong>Measurement · TCAD · EDA</strong></li>
