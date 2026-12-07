@@ -1,25 +1,103 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
-  <defs>
-    <linearGradient id="bg" x1="78" y1="45" x2="1110" y2="873" gradientUnits="userSpaceOnUse"><stop stop-color="#182D4C"/><stop offset="1" stop-color="#0A182B"/></linearGradient>
-    <linearGradient id="chip" x1="358" y1="245" x2="864" y2="752" gradientUnits="userSpaceOnUse"><stop stop-color="#89DBE5"/><stop offset="1" stop-color="#2778B4"/></linearGradient>
-    <pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" stroke="#B9EFF5" stroke-opacity=".12"/></pattern>
-  </defs>
-  <rect width="1200" height="900" rx="38" fill="url(#bg)"/>
-  <path d="M121 451h220m-220 0 80-80m-80 80 80 80m798-80H859m220 0-80-80m80 80-80 80" stroke="#6CDBEE" stroke-opacity=".7" stroke-width="3"/>
-  <path d="M181 451h160m678 0H859" stroke="#6CDBEE" stroke-opacity=".55" stroke-dasharray="6 10" stroke-width="3"/>
-  <rect x="354" y="236" width="492" height="492" rx="38" fill="#0B2339" stroke="#B9F0F6" stroke-opacity=".76" stroke-width="3"/>
-  <rect x="384" y="266" width="432" height="432" rx="24" fill="url(#chip)" fill-opacity=".25" stroke="#94E5EE" stroke-opacity=".65"/>
-  <rect x="414" y="296" width="372" height="372" rx="14" fill="url(#grid)" stroke="#D7F7FA" stroke-opacity=".65" stroke-width="2"/>
-  <rect x="474" y="356" width="252" height="252" rx="15" fill="url(#chip)" fill-opacity=".68" stroke="#E6FBFC" stroke-width="2"/>
-  <path d="M508 400h55v-27m0 27h58m-58 0v55m58-55v53h72m-130 2h-56v52h56m58-52v55m0-55h73m-73 55h-56v53m56-53h73v-53" stroke="#E7FCFF" stroke-opacity=".8" stroke-width="3"/>
-  <g fill="#D9FAFF"><circle cx="563" cy="400" r="5"/><circle cx="621" cy="400" r="5"/><circle cx="621" cy="455" r="5"/><circle cx="693" cy="455" r="5"/><circle cx="563" cy="507" r="5"/><circle cx="621" cy="562" r="5"/><circle cx="694" cy="562" r="5"/></g>
-  <path d="M413 220v-36h-56m430 0h-54v36m-320 478v36h-56m430 0h-54v-36" stroke="#82D9E9" stroke-width="3"/>
-  <path d="M498 141c29-32 58 32 88 0s58 32 88 0 58 32 88 0" stroke="#72D8EC" stroke-width="3"/>
-  <path d="M500 155c29 32 58-32 88 0s58-32 88 0 58-32 88 0" stroke="#72D8EC" stroke-opacity=".35" stroke-width="2"/>
-  <text x="504" y="116" fill="#BCECF4" font-family="Arial,sans-serif" font-size="15" letter-spacing="4">MISSION PROFILE / AGING</text>
-  <text x="135" y="415" fill="#BCECF4" font-family="Arial,sans-serif" font-size="14" letter-spacing="3">ACTIVITY</text>
-  <text x="909" y="415" fill="#BCECF4" font-family="Arial,sans-serif" font-size="14" letter-spacing="3">TIMING</text>
-  <text x="502" y="775" fill="#BCECF4" font-family="Arial,sans-serif" font-size="15" letter-spacing="4">CIRCUIT / RELIABILITY</text>
-  <circle cx="953" cy="654" r="64" stroke="#71D6E9" stroke-opacity=".45"/>
-  <path d="m917 655 24 24 47-53" stroke="#B7F1F4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 684 500" fill="none">
+  <rect width="684" height="500" fill="#123154" />
+
+  <!-- Standard-cell grid: 5 rows x 10 cols (cell 50x42, pitch 58x63, start x=78, y=74) -->
+  <g fill="#194777" stroke="#4b83b8" stroke-width="1.5">
+    <!-- Row 0 (y=74) -->
+    <rect x="78" y="74" width="50" height="42" />
+    <rect x="136" y="74" width="50" height="42" />
+    <rect x="194" y="74" width="50" height="42" />
+    <rect x="252" y="74" width="50" height="42" />
+    <rect x="310" y="74" width="50" height="42" />
+    <rect x="368" y="74" width="50" height="42" />
+    <rect x="426" y="74" width="50" height="42" />
+    <rect x="484" y="74" width="50" height="42" />
+    <rect x="542" y="74" width="50" height="42" />
+    <rect x="600" y="74" width="50" height="42" />
+
+    <!-- Row 1 (y=137) -->
+    <rect x="78" y="137" width="50" height="42" />
+    <rect x="136" y="137" width="50" height="42" />
+    <rect x="194" y="137" width="50" height="42" />
+    <rect x="252" y="137" width="50" height="42" />
+    <rect x="310" y="137" width="50" height="42" />
+    <rect x="368" y="137" width="50" height="42" />
+    <rect x="426" y="137" width="50" height="42" />
+    <rect x="484" y="137" width="50" height="42" />
+    <rect x="542" y="137" width="50" height="42" />
+    <rect x="600" y="137" width="50" height="42" />
+
+    <!-- Row 2 (y=200) -->
+    <rect x="78" y="200" width="50" height="42" />
+    <rect x="136" y="200" width="50" height="42" />
+    <rect x="194" y="200" width="50" height="42" />
+    <rect x="252" y="200" width="50" height="42" />
+    <rect x="310" y="200" width="50" height="42" />
+    <rect x="368" y="200" width="50" height="42" />
+    <rect x="426" y="200" width="50" height="42" />
+    <rect x="484" y="200" width="50" height="42" />
+    <rect x="542" y="200" width="50" height="42" />
+    <rect x="600" y="200" width="50" height="42" />
+
+    <!-- Row 3 (y=263) -->
+    <rect x="78" y="263" width="50" height="42" />
+    <rect x="136" y="263" width="50" height="42" />
+    <rect x="194" y="263" width="50" height="42" />
+    <rect x="252" y="263" width="50" height="42" />
+    <rect x="310" y="263" width="50" height="42" />
+    <rect x="368" y="263" width="50" height="42" />
+    <rect x="426" y="263" width="50" height="42" />
+    <rect x="484" y="263" width="50" height="42" />
+    <rect x="542" y="263" width="50" height="42" />
+    <rect x="600" y="263" width="50" height="42" />
+
+    <!-- Row 4 (y=326) -->
+    <rect x="78" y="326" width="50" height="42" />
+    <rect x="136" y="326" width="50" height="42" />
+    <rect x="194" y="326" width="50" height="42" />
+    <rect x="252" y="326" width="50" height="42" />
+    <rect x="310" y="326" width="50" height="42" />
+    <rect x="368" y="326" width="50" height="42" />
+    <rect x="426" y="326" width="50" height="42" />
+    <rect x="484" y="326" width="50" height="42" />
+    <rect x="542" y="326" width="50" height="42" />
+    <rect x="600" y="326" width="50" height="42" />
+  </g>
+
+  <!-- Highlighted critical-path cells -->
+  <g fill="#194777" stroke="#f7b86a" stroke-width="3">
+    <rect x="78" y="74" width="50" height="42" />
+    <rect x="194" y="137" width="50" height="42" />
+    <rect x="252" y="137" width="50" height="42" />
+    <rect x="368" y="200" width="50" height="42" />
+    <rect x="426" y="263" width="50" height="42" />
+    <rect x="542" y="263" width="50" height="42" />
+    <rect x="600" y="326" width="50" height="42" />
+  </g>
+
+  <!-- Critical timing path -->
+  <polyline
+    points="103,95 219,158 277,158 393,221 451,284 567,284 625,347"
+    stroke="#f08733"
+    stroke-width="6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <g fill="#f08733">
+    <circle cx="103" cy="95" r="11" />
+    <circle cx="219" cy="158" r="11" />
+    <circle cx="277" cy="158" r="11" />
+    <circle cx="393" cy="221" r="11" />
+    <circle cx="451" cy="284" r="11" />
+    <circle cx="567" cy="284" r="11" />
+    <circle cx="625" cy="347" r="11" />
+  </g>
+
+  <!-- Clock waveform below -->
+  <polyline
+    points="78,421 112,421 112,452 146,452 146,421 180,421 180,452 214,452 214,421 248,421 248,452 283,452 283,421 317,421 317,452 351,452 351,421 385,421 385,452 419,452 419,421 453,421 453,452 488,452 488,421 522,421 522,452 556,452 556,421 590,421 590,452 626,452"
+    stroke="#27aee8"
+    stroke-width="4.5"
+    stroke-linejoin="miter"
+  />
 </svg>

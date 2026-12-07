@@ -121,7 +121,6 @@ export default function FabComparison() {
                   <th scope="row">
                     <span className="fab-comparison-need">{item.need}</span>
                     <span className="fab-comparison-question">{item.question}</span>
-                    {isRelevant ? <span className="fab-comparison-relevance">In focus for {activeStage.label}</span> : null}
                   </th>
                   <td className="is-empirical" data-label="Empirical today">{item.empirical}</td>
                   <td className="is-relsym" data-label="RELSYM physics-based">{item.relsym}</td>

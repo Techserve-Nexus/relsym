@@ -31,7 +31,7 @@ export default function Page() {
           text="Reliability is becoming a process-development bottleneck. Separate overlapping degradation mechanisms and close the process loop faster."
           variant="fabs"
           image="/images/hero-fab.svg"
-          imageAlt="Wafer and semiconductor process reliability diagram"
+          imageAlt="Semiconductor wafer die grid showing a passing green die and two flagged orange excursion dies"
           highlights={['MCAT · BAT · HCAT · OSSAT', 'Pathfinding to Production', 'Root-Cause Feedback']}
         />
       }

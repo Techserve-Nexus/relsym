@@ -40,8 +40,8 @@ export default function About() {
         title="Team, Research & Advisors"
         text="Spun out of IIT Bombay and incubated at SINE, translating 25+ years of reliability physics into industrial simulation software."
         variant="about"
-        image="/images/hero-technology.svg"
-        imageAlt="Semiconductor device reliability research schematic"
+        image="/images/hero-about.svg"
+        imageAlt="Network of a central figure connected to the RELSYM team and industry advisors"
         highlights={['IIT Bombay Spinout', 'SINE Incubated', 'Venture Funded']}
         action={{ href: '#contact', label: 'Contact us ↗' }}
       />

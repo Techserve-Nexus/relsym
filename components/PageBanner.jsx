@@ -32,7 +32,7 @@ export default function PageBanner({
         </div>
         {image ? (
           <div className="page-banner-visual">
-            <img src={image} alt={imageAlt || title} width="600" height="435" />
+            <img src={image} alt={imageAlt || title} width="684" height="500" />
           </div>
         ) : null}
       </div>

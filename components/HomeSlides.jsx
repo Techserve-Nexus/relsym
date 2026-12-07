@@ -146,25 +146,36 @@ export default function HomeSlides() {
   return (
     <div className="home-slides">
       <section className="home-hero">
-        <div className="wrap home-hero-grid">
-          <div>
-            <div className="hero-badge-row">
-              <span className="hero-pill"><i aria-hidden="true" />IIT Bombay Spinout</span>
-              <span className="hero-pill">25+ Years Research</span>
+        <div className="wrap">
+          <div className="home-hero-grid">
+            <div className="home-hero-copy">
+              <div className="hero-badge-row">
+                <span className="hero-pill"><i aria-hidden="true" />IIT Bombay Spinout</span>
+                <span className="hero-pill">25+ Years Research</span>
+              </div>
+              <h1>Multi-Scale Reliability Simulation Platform</h1>
+              <p className="home-hero-sub">
+                Predict transistor aging from device physics to circuit signoff—unlocking higher performance, lower power, and fewer wafer turns for Semiconductor CMOS Technology and Design.
+              </p>
+              <div className="hero-cta-row">
+                <a className="button" href="#products">Explore Platform</a>
+                <Link className="button outline" href="/about#contact">Talk to RELSYM ↗</Link>
+              </div>
+              <div className="hero-vertical-links">
+                <span>Built for:</span>
+                <Link href="/fabs">Fabs ↗</Link>
+                <Link href="/fabless">Fabless ↗</Link>
+                <Link href="/dtco">DTCO ↗</Link>
+              </div>
             </div>
-            <h1>Multi-Scale Reliability Simulation Platform</h1>
-            <p className="home-hero-sub">
-              Predict transistor aging from device physics to circuit signoff—unlocking higher performance, lower power, and fewer wafer turns for Semiconductor CMOS Technology and Design.
-            </p>
-            <div className="hero-cta-row">
-              <a className="button" href="#products">Explore Platform</a>
-              <Link className="button outline" href="/about#contact">Talk to RELSYM ↗</Link>
-            </div>
-            <div className="hero-vertical-links">
-              <span>Built for:</span>
-              <Link href="/fabs">Fabs ↗</Link>
-              <Link href="/fabless">Fabless ↗</Link>
-              <Link href="/dtco">DTCO ↗</Link>
+
+            <div className="home-hero-visual">
+              <img
+                src="/images/hero-home.svg"
+                alt="CMOS chip with pins and a glowing core ringed by concentric circles"
+                width="684"
+                height="500"
+              />
             </div>
           </div>
 
@@ -173,32 +184,34 @@ export default function HomeSlides() {
               <span>PHYSICS → CIRCUIT ENGINE</span>
               <small>Tap layer to inspect</small>
             </div>
-            <div className="hero-arch-tabs" role="tablist" aria-label="Architecture layers">
-              {ARCH_LAYERS.map((layer, index) => (
-                <button
-                  key={layer.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeLayer === index}
-                  className={`hero-arch-tab${activeLayer === index ? ' is-active' : ''}`}
-                  onClick={() => setActiveLayer(index)}
-                >
-                  <span>{layer.step}</span>
-                  <strong>{layer.label}</strong>
-                </button>
-              ))}
-            </div>
-            <div className="hero-arch-panel" role="tabpanel">
-              <h3>{currentLayer.title}</h3>
-              <p>{currentLayer.desc}</p>
-              <div className="hero-arch-chips">
-                {currentLayer.chips.map((chip) => (
-                  <span key={chip}>{chip}</span>
+            <div className="hero-arch-layout">
+              <div className="hero-arch-tabs" role="tablist" aria-label="Architecture layers">
+                {ARCH_LAYERS.map((layer, index) => (
+                  <button
+                    key={layer.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeLayer === index}
+                    className={`hero-arch-tab${activeLayer === index ? ' is-active' : ''}`}
+                    onClick={() => setActiveLayer(index)}
+                  >
+                    <span>{layer.step}</span>
+                    <strong>{layer.label}</strong>
+                  </button>
                 ))}
               </div>
-              <div className="hero-arch-footer">
-                <span>Reliable Platform for Reliability Simulation™</span>
-                <Link href={currentLayer.link.href}>{currentLayer.link.text}</Link>
+              <div className="hero-arch-panel" role="tabpanel">
+                <h3>{currentLayer.title}</h3>
+                <p>{currentLayer.desc}</p>
+                <div className="hero-arch-chips">
+                  {currentLayer.chips.map((chip) => (
+                    <span key={chip}>{chip}</span>
+                  ))}
+                </div>
+                <div className="hero-arch-footer">
+                  <span>Reliable Platform for Reliability Simulation™</span>
+                  <Link href={currentLayer.link.href}>{currentLayer.link.text}</Link>
+                </div>
               </div>
             </div>
           </aside>
@@ -268,7 +281,7 @@ export default function HomeSlides() {
                 <article className="overview-fact-card">
                   <span className="overview-fact-badge">02</span>
                   <div>
-                    <h3>Physics-Set Safety Margins</h3>
+                    <h3>Physics-Based Safety Margins</h3>
                     <p>Replaces empirical blanket guardbands with mechanism-level aging analysis across real workloads.</p>
                   </div>
                 </article>

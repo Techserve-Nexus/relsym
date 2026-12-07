@@ -37,7 +37,7 @@ export default function Page() {
           text="Design Technology Co-Optimization still adds reliability only after silicon. Bring calibrated aging physics into the loop on day one."
           variant="dtco"
           image="/images/hero-dtco.svg"
-          imageAlt="Pre-silicon TCAD to CARAT to PPAR co-optimization diagram"
+          imageAlt="FinFET device cross-section with three fins and wrap-around gate linked to a circuit chip with a PPAR badge"
           highlights={['PPA → PPAR', 'Pre-Silicon Ranking', 'TCAD → BAT/HCAT/OSSAT → CARAT']}
         />
       }

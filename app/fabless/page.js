@@ -43,7 +43,7 @@ export default function Page() {
           text="Conventional aging margins are disconnected from real workloads. Bring physics-based, mission-profile aging into SPICE and STA flows."
           variant="fabless"
           image="/images/hero-fabless.svg"
-          imageAlt="Circuit timing and mission-profile reliability diagram"
+          imageAlt="Standard-cell rows with an orange critical timing path and clock waveform below"
           highlights={['CARAT Simulation', 'Custom MS & Digital STA', 'PDK & EDA Compatible']}
         />
       }

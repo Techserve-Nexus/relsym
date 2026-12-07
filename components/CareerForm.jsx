@@ -34,7 +34,6 @@ export default function CareerForm() {
         Short message
         <textarea required name="message" rows={4} placeholder="Short message" maxLength={1500} />
       </label>
-      <p className="career-form-note">Your email app will open with your details ready to send.</p>
       <button className="button" type="submit">Apply ↗</button>
     </form>
   );

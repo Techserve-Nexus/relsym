@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 684 500" fill="none">
+  <rect width="684" height="500" fill="#123154" />
+
+  <!-- Outer perimeter graph edges -->
+  <g stroke="#3e70a3" stroke-width="2" stroke-linecap="round">
+    <line x1="184" y1="132" x2="262" y2="52" />
+    <line x1="262" y1="52" x2="512" y2="118" />
+    <line x1="512" y1="118" x2="632" y2="210" />
+    <line x1="632" y1="210" x2="566" y2="316" />
+    <line x1="566" y1="316" x2="604" y2="422" />
+    <line x1="394" y1="421" x2="474" y2="460" />
+    <line x1="394" y1="421" x2="248" y2="446" />
+    <line x1="248" y1="446" x2="158" y2="368" />
+    <line x1="158" y1="368" x2="92" y2="232" />
+    <line x1="92" y1="232" x2="184" y2="132" />
+  </g>
+
+  <!-- Central spoke connections to team/advisors -->
+  <g stroke="#229ee0" stroke-width="3.5" stroke-linecap="round">
+    <line x1="342" y1="250" x2="184" y2="132" />
+    <line x1="342" y1="250" x2="512" y2="118" />
+    <line x1="342" y1="250" x2="566" y2="316" />
+    <line x1="342" y1="250" x2="394" y2="421" />
+    <line x1="342" y1="250" x2="158" y2="368" />
+  </g>
+
+  <!-- Outer secondary nodes -->
+  <g fill="#224e7d" stroke="#3e70a3" stroke-width="2.5">
+    <circle cx="262" cy="52" r="15" />
+    <circle cx="632" cy="210" r="15" />
+    <circle cx="604" cy="422" r="15" />
+    <circle cx="474" cy="460" r="15" />
+    <circle cx="248" cy="446" r="15" />
+    <circle cx="92" cy="232" r="15" />
+  </g>
+
+  <!-- Team & advisor person nodes -->
+  <g>
+    <!-- Top-left -->
+    <circle cx="184" cy="132" r="24" fill="#1d6ca8" stroke="#7ec8f8" stroke-width="3" />
+    <circle cx="184" cy="124" r="6" fill="#ffffff" />
+    <path d="M170 144c0-7 6-11 14-11s14 4 14 11z" fill="#ffffff" />
+
+    <!-- Top-right -->
+    <circle cx="512" cy="118" r="24" fill="#1d6ca8" stroke="#7ec8f8" stroke-width="3" />
+    <circle cx="512" cy="110" r="6" fill="#ffffff" />
+    <path d="M498 130c0-7 6-11 14-11s14 4 14 11z" fill="#ffffff" />
+
+    <!-- Mid-right -->
+    <circle cx="566" cy="316" r="24" fill="#1d6ca8" stroke="#7ec8f8" stroke-width="3" />
+    <circle cx="566" cy="308" r="6" fill="#ffffff" />
+    <path d="M552 328c0-7 6-11 14-11s14 4 14 11z" fill="#ffffff" />
+
+    <!-- Bottom -->
+    <circle cx="394" cy="421" r="24" fill="#1d6ca8" stroke="#7ec8f8" stroke-width="3" />
+    <circle cx="394" cy="413" r="6" fill="#ffffff" />
+    <path d="M380 433c0-7 6-11 14-11s14 4 14 11z" fill="#ffffff" />
+
+    <!-- Bottom-left -->
+    <circle cx="158" cy="368" r="24" fill="#1d6ca8" stroke="#7ec8f8" stroke-width="3" />
+    <circle cx="158" cy="360" r="6" fill="#ffffff" />
+    <path d="M144 380c0-7 6-11 14-11s14 4 14 11z" fill="#ffffff" />
+  </g>
+
+  <!-- Central figure node -->
+  <circle cx="342" cy="250" r="42" fill="#289ce0" stroke="#87d4ff" stroke-width="3.5" />
+  <circle cx="342" cy="236" r="11" fill="#ffffff" />
+  <path d="M317 273c0-13 11-20 25-20s25 7 25 20z" fill="#ffffff" />
+</svg>
