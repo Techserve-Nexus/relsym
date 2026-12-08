@@ -1,12 +1,15 @@
 import { Fragment } from 'react';
+import Cta from '@/components/Cta';
 import FabComparison from '@/components/FabComparison';
 import FabWorkflowSections from '@/components/FabWorkflowSections';
+import SectionNav from '@/components/SectionNav';
+import UseCaseHub from '@/components/UseCaseHub';
 
 const withoutSlideNumbers = (html) => html.replace(/<span class="eyebrow">\d{1,2}\s*\/[^<]*<\/span>/g, '');
 
 const SECTION_INTROS = {
-  s23: 'The customer proves the value on one block, a set of critical paths or one workload, comparing RELSYM with current aging assumptions on its own design data before a wider rollout.',
-  s29: 'The customer chooses one open technology decision and a few representative circuits, then checks, using data it already has, whether accounting for aging changes the answer before the first wafer.',
+  s23: 'Prove the value on one block, critical path set, or workload using your own design data before a wider rollout.',
+  s29: 'Choose one open technology decision and representative circuits, then test with existing data whether aging changes the answer before first silicon.',
 };
 
 function addSectionIntro(html, id) {
@@ -15,89 +18,70 @@ function addSectionIntro(html, id) {
   if (!intro) return cleanedHtml;
 
   const safeIntro = intro.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  return cleanedHtml.replace('</h2>', `</h2><p class="section-intro">${safeIntro}</p>`);
-}
-
-const SECTION_VISUALS = {
-  s18: {
-    label: 'DESIGN RELIABILITY WORKFLOW',
-    title: 'From foundry data to workload-aware signoff',
-    description: 'Add circuit-aging insight to familiar PDK and EDA workflows.',
-    steps: [
-      ['Foundry inputs', 'PDK and calibrated device-aging data'],
-      ['Aging foundation', 'Physics-based device models'],
-      ['Circuit analysis', 'CARAT with SPICE or gate-level designs'],
-      ['Design insight', 'Mission-profile impact and targeted signoff'],
-    ],
-  },
-  s20: {
-    label: 'MISSION-PROFILE FLOW',
-    title: 'Model how the product actually operates',
-    description: 'Preserve stress history and recovery instead of replacing activity with one average.',
-    steps: [
-      ['Workload profile', 'Activity, voltage and temperature over time'],
-      ['Stress history', 'Capture changing conditions and recovery'],
-      ['CARAT simulation', 'Apply calibrated device-aging models'],
-      ['Aged performance', 'Assess circuit impact for the real mission'],
-    ],
-  },
-  s26: {
-    label: 'PRE-SILICON RELIABILITY',
-    title: 'Move the reliability decision earlier',
-    description: 'Use the technology data available before the first wafer to make reliability visible.',
-    steps: [
-      ['Technology pathfinding', 'Compare open process and device choices'],
-      ['Early data', 'TCAD and short-loop measurements'],
-      ['Aging-aware models', 'Project reliability for each option'],
-      ['Pre-silicon decision', 'Include reliability in technology selection'],
-    ],
-  },
-  s28: {
-    label: 'DTCO DECISION FLOW',
-    title: 'Extend the PPA loop to PPAR before silicon',
-    description: 'Keep the existing design-technology loop and make reliability another measurable axis.',
-    steps: [
-      ['Technology options', 'TCAD and fresh-device models'],
-      ['Aging analysis', 'Evaluate calibrated aging by option'],
-      ['Circuit simulation', 'Run relevant SPICE and STA scenarios'],
-      ['PPAR comparison', 'Choose with aged performance in view'],
-    ],
-  },
-};
-
-function ProcessVisual({ visual }) {
-  return (
-    <aside className="web-visual-card" aria-label={visual.label}>
-      <div className="web-visual-heading">
-        <span className="eyebrow">{visual.label}</span>
-        <h3>{visual.title}</h3>
-        <p>{visual.description}</p>
-      </div>
-      <ol className="web-visual-steps">
-        {visual.steps.map(([title, detail], index) => (
-          <li className="web-visual-step" key={title}>
-            <span className="web-visual-number">{String(index + 1).padStart(2, '0')}</span>
-            <strong>{title}</strong>
-            <span>{detail}</span>
-          </li>
-        ))}
-      </ol>
-    </aside>
+  return cleanedHtml.replace(
+    '</h2>',
+    `</h2><details class="context-toggle"><summary>Engineering context</summary><p>${safeIntro}</p></details>`,
   );
 }
 
-export default function Chapters({ items, banner, customSections = {} }) {
+const FAB_USE_CASES = [
+  { id: 's10', label: 'Screen Process Options Earlier' },
+  { id: 's11', label: 'Data to Process Learning' },
+  { id: 's12', label: 'Actionable Production Monitoring' },
+];
+
+const FABLESS_USE_CASES = [
+  { id: 's20', label: 'Mission-Profile Aging' },
+  { id: 's21', label: 'Custom MS Blocks' },
+  { id: 's22', label: 'Functional Timing Reliability' },
+];
+
+export default function Chapters({ items, banner, customSections = {}, navItems, cta }) {
+  let fabUseCasesRendered = false;
+  let fablessUseCasesRendered = false;
+
   return (
     <>
       {banner}
+      {navItems && navItems.length > 0 ? <SectionNav items={navItems} label="Sections" /> : null}
       <div className="web-page wrap">
         {items.map((c) => {
+          if (c.id === 's10' || c.id === 's11' || c.id === 's12') {
+            if (fabUseCasesRendered) return null;
+            fabUseCasesRendered = true;
+            return (
+              <UseCaseHub
+                key="fab-use-cases"
+                family="fabs"
+                eyebrow="FAB WORKFLOW USE CASES"
+                title="Three Ways Fabs Deploy RELSYM"
+                subtitle="Select Use Cases to see the details"
+                items={FAB_USE_CASES}
+              />
+            );
+          }
+
+          if (c.id === 's20' || c.id === 's21' || c.id === 's22') {
+            if (fablessUseCasesRendered) return null;
+            fablessUseCasesRendered = true;
+            return (
+              <UseCaseHub
+                key="fabless-use-cases"
+                family="fabless"
+                eyebrow="DESIGN FLOW USE CASES"
+                title="Three Ways Design Teams Use CARAT"
+                subtitle="Select Use Cases to see the details"
+                items={FABLESS_USE_CASES}
+              />
+            );
+          }
+
           const CustomSection = customSections[c.id];
           return (
             <Fragment key={c.id}>
               {c.id === 's8' ? (
                 <FabComparison />
-              ) : /^s(9|10|11|12|13|14)$/.test(c.id) ? (
+              ) : c.id === 's9' || c.id === 's7' || c.id === 's13' || c.id === 's14' ? (
                 <FabWorkflowSections id={c.id} />
               ) : CustomSection ? (
                 <CustomSection id={c.id} />
@@ -108,11 +92,11 @@ export default function Chapters({ items, banner, customSections = {} }) {
                   dangerouslySetInnerHTML={{ __html: addSectionIntro(c.html, c.id) }}
                 />
               )}
-              {SECTION_VISUALS[c.id] && !CustomSection ? <ProcessVisual visual={SECTION_VISUALS[c.id]} /> : null}
             </Fragment>
           );
         })}
       </div>
+      {cta ? <Cta title={cta.title} text={cta.text} /> : <Cta />}
     </>
   );
 }

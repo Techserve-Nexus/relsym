@@ -2,8 +2,13 @@ function SectionFrame({ id, title, intro, lead, className = '', children }) {
   return (
     <section className={`web-section dtco-section ${className}`} id={id} aria-labelledby={`${id}-title`}>
       <h2 id={`${id}-title`}>{title}</h2>
-      {intro ? <p className="section-intro">{intro}</p> : null}
-      {lead ? <p className="dtco-lead">{lead}</p> : null}
+      {lead ? <p className="section-lead-box">{lead}</p> : null}
+      {intro ? (
+        <details className="context-toggle">
+          <summary>Engineering context</summary>
+          <p>{intro}</p>
+        </details>
+      ) : null}
       {children}
     </section>
   );
@@ -27,7 +32,7 @@ const developmentStages = [
     inputs: 'TCAD · short-loop data',
     decisions: 'Device architecture, gate stack and Vdd targets',
     cost: 'Low',
-    status: 'Aging-aware from here',
+    status: 'With RELSYM: aging-aware from here',
     tone: 'early',
   },
   {
@@ -47,7 +52,7 @@ const developmentStages = [
     inputs: 'Product test · High Temperature Operating Life (HTOL)',
     decisions: 'Field margin and product-return response',
     cost: 'Very high',
-    status: 'Aging known here today',
+    status: 'Today: aging known here',
     tone: 'late',
   },
 ];
@@ -164,7 +169,12 @@ function PreSiliconSection() {
       <ol className="dtco-stage-flow">
         {developmentStages.map((stage, index) => (
           <li className={`dtco-stage${stage.tone ? ` is-${stage.tone}` : ''}`} key={stage.name}>
-            <span className="dtco-stage-number">0{index + 1}</span>
+            <div className="dtco-stage-top">
+              <span className="dtco-stage-number">0{index + 1}</span>
+              {stage.status ? (
+                <span className={`dtco-stage-status is-${stage.tone}`}>{stage.status}</span>
+              ) : null}
+            </div>
             <h3>{stage.name}</h3>
             <p className="dtco-stage-input">{stage.inputs}</p>
             <div className="dtco-stage-decision">
