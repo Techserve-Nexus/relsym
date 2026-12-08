@@ -55,6 +55,7 @@ export default function Chapters({ items, banner, customSections = {}, navItems,
                 family="fabs"
                 eyebrow="FAB WORKFLOW USE CASES"
                 title="Three Ways Fabs Deploy RELSYM"
+                subtitle="Select Use Cases to see the details"
                 items={FAB_USE_CASES}
               />
             );
@@ -69,6 +70,7 @@ export default function Chapters({ items, banner, customSections = {}, navItems,
                 family="fabless"
                 eyebrow="DESIGN FLOW USE CASES"
                 title="Three Ways Design Teams Use CARAT"
+                subtitle="Select Use Cases to see the details"
                 items={FABLESS_USE_CASES}
               />
             );

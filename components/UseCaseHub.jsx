@@ -9,7 +9,13 @@ const REGISTRY = {
   fabless: FablessSections,
 };
 
-export default function UseCaseHub({ family, eyebrow = 'ENGINEERING USE CASES', title = 'Real-World Use Cases', items }) {
+export default function UseCaseHub({
+  family,
+  eyebrow = 'ENGINEERING USE CASES',
+  title = 'Real-World Use Cases',
+  subtitle = 'Select Use Cases to see the details',
+  items,
+}) {
   const [activeId, setActiveId] = useState(items[0]?.id || '');
   const hubRef = useRef(null);
   const tabRefs = useRef([]);
@@ -69,6 +75,7 @@ export default function UseCaseHub({ family, eyebrow = 'ENGINEERING USE CASES', 
         <div>
           <span className="eyebrow">{eyebrow}</span>
           <h2 id="usecase-hub-heading">{title}</h2>
+          {subtitle ? <p className="usecase-hub-subtitle">{subtitle}</p> : null}
         </div>
         <span className="usecase-counter" aria-live="polite">
           0{activeIdx + 1} / 0{items.length}
