@@ -24,6 +24,7 @@ export default function Page() {
         s26: DtcoSections,
         s27: DtcoSections,
         s28: DtcoSections,
+        s29: DtcoSections,
         s30: DtcoSections,
       }}
       cta={{

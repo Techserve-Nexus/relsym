@@ -30,6 +30,7 @@ export default function Page() {
         s20: FablessSections,
         s21: FablessSections,
         s22: FablessSections,
+        s23: FablessSections,
         s24: FablessSections,
       }}
       cta={{

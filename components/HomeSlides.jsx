@@ -242,8 +242,8 @@ export default function HomeSlides() {
 
       <SectionNav items={HOME_NAV} label="Sections" />
 
-      <section className="home-section" id="overview">
-        <div className="wrap">
+      <div className="web-page wrap">
+        <section className="web-section home-section" id="overview">
           <div className="section-header">
             <span className="eyebrow">COMPANY OVERVIEW</span>
             <h2>Predicting Chip Aging Before It Causes Failures</h2>
@@ -338,11 +338,9 @@ export default function HomeSlides() {
               <span className="market-card-cta">Explore DTCO ↗</span>
             </Link>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="home-section is-tinted" id="problem-definition">
-        <div className="wrap">
+        <section className="web-section home-section" id="problem-definition">
           <div className="section-header">
             <span className="eyebrow">THE CHALLENGE</span>
             <h2>Problem Definition: From PPA to PPAR</h2>
@@ -404,11 +402,9 @@ export default function HomeSlides() {
               </article>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="home-section" id="products">
-        <div className="wrap">
+        <section className="web-section home-section" id="products">
           <div className="section-header">
             <span className="eyebrow">RELSYM SOLUTIONS</span>
             <h2>Software Products</h2>
@@ -569,11 +565,9 @@ export default function HomeSlides() {
               </div>
             </article>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="home-section is-tinted" id="lifecycle">
-        <div className="wrap">
+        <section className="web-section home-section" id="lifecycle">
           <div className="section-header">
             <span className="eyebrow">LIFECYCLE COVERAGE</span>
             <h2>Software Products Across Every Stage</h2>
@@ -623,11 +617,9 @@ export default function HomeSlides() {
               </ul>
             </div>
           </article>
-        </div>
-      </section>
+        </section>
 
-      <section className="home-section" id="advantage">
-        <div className="wrap">
+        <section className="web-section home-section" id="advantage">
           <div className="section-header">
             <span className="eyebrow">RELSYM ADVANTAGE</span>
             <h2>Physics-Based vs. Empirical Analysis</h2>
@@ -670,8 +662,8 @@ export default function HomeSlides() {
               <span>Lower cost, accurate PDK estimation, faster time to market</span>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <Cta
         title="Put physics behind your reliability decisions."

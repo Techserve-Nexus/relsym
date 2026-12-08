@@ -1,8 +1,9 @@
-function SectionFrame({ id, title, intro, lead, className = '', children }) {
+function SectionFrame({ id, title, intro, lead, description, className = '', children }) {
   return (
     <section className={`web-section dtco-section ${className}`} id={id} aria-labelledby={`${id}-title`}>
       <h2 id={`${id}-title`}>{title}</h2>
       {lead ? <p className="section-lead-box">{lead}</p> : null}
+      {description ? <p className="section-subdesc">{description}</p> : null}
       {intro ? (
         <details className="context-toggle">
           <summary>Engineering context</summary>
@@ -367,11 +368,48 @@ function SummarySection() {
   );
 }
 
+function DtcoStartSection() {
+  const steps = [
+    ['Select', 'Choose one open technology decision—two device or process options, a Vdd target or a Vt mix—and a few representative circuits such as SRAM, a ring oscillator or a critical path.'],
+    ['Calibrate', 'Use TCAD and any short-loop or early transistor data with the Mahapatra Reliability Model to set up BAT, HCAT and OSSAT aging models for each option.'],
+    ['Benchmark', 'Run the circuits in CARAT under target mission profiles and compare PPA at time zero and at End-of-Life against today’s PPA-only ranking and guardbands.'],
+    ['Integrate', 'Define the handoff into the DTCO loop: option ranking, Vdd / Vt targets, library guardbands and which first-silicon splits to run.'],
+  ];
+
+  return (
+    <SectionFrame
+      className="fab-start"
+      description="Use TCAD and early device data the team already owns."
+      id="s29"
+      intro="Choose one open technology decision and representative circuits, then test with existing data whether aging changes the answer before first silicon."
+      lead="Benchmark RELSYM on one open technology decision, before silicon."
+      title="A Practical Way to Start"
+    >
+      <ol className="fab-start-steps">
+        {steps.map(([title, detail], index) => (
+          <li key={title}>
+            <span className="fab-start-number">0{index + 1}</span>
+            <div>
+              <h3>{title}</h3>
+              <p>{detail}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p className="fab-success-criterion">
+        <span>Success criterion</span>
+        Show whether aging changes the ranking or targets of technology options before the first wafer, using data the team already owns.
+      </p>
+    </SectionFrame>
+  );
+}
+
 const sections = {
   s25: ProblemSection,
   s26: PreSiliconSection,
   s27: CircuitAgingSection,
   s28: PparSection,
+  s29: DtcoStartSection,
   s30: SummarySection,
 };
 
