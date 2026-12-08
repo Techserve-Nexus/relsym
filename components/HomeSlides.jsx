@@ -17,8 +17,8 @@ const HOME_NAV = [
 const ARCH_LAYERS = [
   {
     id: 'device',
-    step: '01 DEVICE',
-    label: 'Physics Layer',
+    step: '01 Technology',
+    label: 'Device Aging',
     title: 'Calibrated Device-Aging Analytics',
     desc: 'Separate convoluted BTI, Hot Carrier, and off-state degradation mechanisms from sparse, delayed test data.',
     chips: ['MCAT', 'BAT', 'HCAT', 'OSSAT', 'Delay Correction', 'EOL / VAF / EA'],
@@ -26,8 +26,8 @@ const ARCH_LAYERS = [
   },
   {
     id: 'circuit',
-    step: '02 CIRCUIT',
-    label: 'Simulation Layer',
+    step: '02 Design',
+    label: 'Circuit Aging',
     title: 'Workload-Aware Circuit Aging (CARAT)',
     desc: 'Replay real toggle/static activity history, stress/recovery, and DVFS profiles across SPICE and gate-level flows.',
     chips: ['CARAT', 'PDK & EDA Compatible', 'Custom MS', 'Digital STA', 'Mission Profiles'],
@@ -35,7 +35,7 @@ const ARCH_LAYERS = [
   },
   {
     id: 'ppar',
-    step: '03 SIGNOFF',
+    step: '03 DTCO',
     label: 'PPAR Decision',
     title: 'Physics-Set Margins Before Silicon',
     desc: 'Replace blanket guardbands with targeted margins—optimizing Power, Performance, Area, and Reliability together.',
@@ -138,6 +138,7 @@ const ADVANTAGES = [
 export default function HomeSlides() {
   const [activeLayer, setActiveLayer] = useState(0);
   const [productTab, setProductTab] = useState('tech');
+  const [desktopFocus, setDesktopFocus] = useState('both');
   const [lifecycleIdx, setLifecycleIdx] = useState(0);
 
   const currentLayer = ARCH_LAYERS[activeLayer];
@@ -416,7 +417,7 @@ export default function HomeSlides() {
             </p>
           </div>
 
-          <div className="product-switcher" role="tablist" aria-label="Product family filter on mobile">
+          <div className="product-switcher is-mobile-only" role="tablist" aria-label="Product family filter on mobile">
             <button
               type="button"
               role="tab"
@@ -437,8 +438,49 @@ export default function HomeSlides() {
             </button>
           </div>
 
+          <div className="products-desktop-bar" aria-label="Software product focus selector">
+            <div className="product-switcher" role="group" aria-label="Filter or focus software products">
+              <button
+                type="button"
+                aria-pressed={desktopFocus === 'both'}
+                className={`product-switch-btn${desktopFocus === 'both' ? ' is-active' : ''}`}
+                onClick={() => setDesktopFocus('both')}
+              >
+                Compare Both
+              </button>
+              <button
+                type="button"
+                aria-pressed={desktopFocus === 'tech'}
+                className={`product-switch-btn${desktopFocus === 'tech' ? ' is-active' : ''}`}
+                onClick={() => setDesktopFocus(desktopFocus === 'tech' ? 'both' : 'tech')}
+              >
+                Technology Solutions (4 Tools)
+              </button>
+              <button
+                type="button"
+                aria-pressed={desktopFocus === 'design'}
+                className={`product-switch-btn${desktopFocus === 'design' ? ' is-active' : ''}`}
+                onClick={() => setDesktopFocus(desktopFocus === 'design' ? 'both' : 'design')}
+              >
+                Design Solutions (CARAT)
+              </button>
+            </div>
+            <div className="products-flow-caption" aria-hidden="true">
+              <span>01 · Device &amp; Fab Data</span>
+              <span className="products-flow-arrow">feeds calibrated models →</span>
+              <span>02 · Circuit &amp; Signoff</span>
+            </div>
+          </div>
+
           <div className="products-dual">
-            <article className={`product-card${productTab !== 'tech' ? ' is-hidden-mobile' : ''}`}>
+            <article
+              className={`product-card${productTab !== 'tech' ? ' is-hidden-mobile' : ''}${
+                desktopFocus === 'tech' ? ' is-focused-desktop' : desktopFocus === 'design' ? ' is-dimmed-desktop' : ''
+              }`}
+              onClick={() => {
+                if (desktopFocus !== 'both') setDesktopFocus('tech');
+              }}
+            >
               <div className="product-card-head">
                 <span className="product-card-icon" aria-hidden="true">▥</span>
                 <div>
@@ -468,9 +510,21 @@ export default function HomeSlides() {
                 <li>Machine Learning (ML)-assisted process learning</li>
                 <li>Increased test coverage</li>
               </ul>
+              <div className="product-card-footer">
+                <Link href="/fabs" className="product-card-link" onClick={(e) => e.stopPropagation()}>
+                  Explore Technology Solutions for Fabs ↗
+                </Link>
+              </div>
             </article>
 
-            <article className={`product-card${productTab !== 'design' ? ' is-hidden-mobile' : ''}`}>
+            <article
+              className={`product-card${productTab !== 'design' ? ' is-hidden-mobile' : ''}${
+                desktopFocus === 'design' ? ' is-focused-desktop' : desktopFocus === 'tech' ? ' is-dimmed-desktop' : ''
+              }`}
+              onClick={() => {
+                if (desktopFocus !== 'both') setDesktopFocus('design');
+              }}
+            >
               <div className="product-card-head">
                 <span className="product-card-icon" aria-hidden="true">▦</span>
                 <div>
@@ -508,6 +562,11 @@ export default function HomeSlides() {
                 <li>ML-assisted scale-up analysis</li>
                 <li>Saves margins and prevents field failures</li>
               </ul>
+              <div className="product-card-footer">
+                <Link href="/fabless" className="product-card-link" onClick={(e) => e.stopPropagation()}>
+                  Explore Design Solutions (CARAT) ↗
+                </Link>
+              </div>
             </article>
           </div>
         </div>

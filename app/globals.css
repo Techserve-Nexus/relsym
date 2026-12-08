@@ -1171,7 +1171,7 @@ main:focus {
 }
 
 .market-card.is-dtco {
-  border-top-color: var(--green);
+  border-top-color: #0284c7;
 }
 
 .market-card-top {
@@ -1190,10 +1190,6 @@ main:focus {
   color: var(--blue);
 }
 
-.market-card.is-dtco .market-card-tag {
-  color: var(--green);
-}
-
 .market-card-icon {
   display: grid;
   place-items: center;
@@ -1202,11 +1198,6 @@ main:focus {
   border-radius: 10px;
   background: var(--surface-tint);
   color: var(--blue);
-}
-
-.market-card.is-dtco .market-card-icon {
-  background: var(--green-soft);
-  color: var(--green);
 }
 
 .market-card-icon svg {
@@ -1237,10 +1228,6 @@ main:focus {
   font-size: 14px;
   font-weight: 700;
   color: var(--blue);
-}
-
-.market-card.is-dtco .market-card-cta {
-  color: var(--green);
 }
 
 /* Problem Definition (PPAR + Flow) */
@@ -1416,6 +1403,55 @@ main:focus {
   margin-bottom: 18px;
 }
 
+.product-switcher.is-mobile-only {
+  display: inline-flex;
+}
+
+.products-desktop-bar {
+  display: none;
+}
+
+@media (min-width: 860px) {
+  .product-switcher.is-mobile-only {
+    display: none;
+  }
+
+  .products-desktop-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 18px;
+    margin-bottom: 18px;
+  }
+
+  .products-desktop-bar .product-switcher {
+    margin-bottom: 0;
+  }
+}
+
+.products-flow-caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--surface-tint);
+  border: 1px solid #cfe2f2;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--navy-2);
+}
+
+.products-flow-arrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
 .product-switch-btn {
   min-height: 38px;
   padding: 7px 16px;
@@ -1428,6 +1464,10 @@ main:focus {
   font-weight: 700;
   cursor: pointer;
   transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.product-switch-btn:hover {
+  color: var(--navy-2);
 }
 
 .product-switch-btn.is-active {
@@ -1456,6 +1496,7 @@ main:focus {
   border: 1px solid var(--line);
   background: #fff;
   box-shadow: var(--shadow-sm);
+  transition: opacity 0.22s ease, transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .product-card.is-hidden-mobile {
@@ -1466,6 +1507,40 @@ main:focus {
   .product-card.is-hidden-mobile {
     display: flex;
   }
+
+  .product-card.is-focused-desktop {
+    border-color: var(--blue);
+    box-shadow: 0 12px 28px rgba(0, 112, 192, 0.14);
+    transform: translateY(-2px);
+  }
+
+  .product-card.is-dimmed-desktop {
+    opacity: 0.45;
+    cursor: pointer;
+  }
+
+  .product-card.is-dimmed-desktop:hover {
+    opacity: 0.8;
+  }
+}
+
+.product-card-footer {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.product-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.product-card-link:hover {
+  text-decoration: underline;
 }
 
 .product-card-head {
@@ -2115,7 +2190,7 @@ main:focus {
   line-height: 1.55;
 }
 
-/* Interactive Use Case Tabbed Hub */
+/* Interactive Use Case Hub (Accordion on Mobile, Tabbed Hub on Desktop) */
 .usecase-hub {
   scroll-margin-top: 130px;
   padding: 20px 16px;
@@ -2144,25 +2219,31 @@ main:focus {
   margin-bottom: 4px;
 }
 
-.usecase-tabs {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 8px;
-  margin-bottom: 20px;
+.usecase-counter {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--blue);
+  background: var(--surface-tint);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 12px;
+  white-space: nowrap;
 }
 
-@media (min-width: 640px) {
-  .usecase-tabs {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+.usecase-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .usecase-tab {
+  order: var(--uc-order, 0);
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 3px;
-  padding: 12px 14px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--bg);
@@ -2173,11 +2254,35 @@ main:focus {
   transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
 }
 
+.usecase-tab-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+}
+
+.usecase-tab-chevron {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--blue);
+}
+
 .usecase-tab:hover {
   border-color: var(--blue);
 }
 
-.usecase-tab span {
+.usecase-tab-text span {
   font-family: var(--font-mono);
   font-size: 10.5px;
   font-weight: 800;
@@ -2186,7 +2291,7 @@ main:focus {
   text-transform: uppercase;
 }
 
-.usecase-tab strong {
+.usecase-tab-text strong {
   font-size: 14.5px;
   line-height: 1.3;
   color: var(--navy-2);
@@ -2199,12 +2304,26 @@ main:focus {
   box-shadow: var(--shadow-sm);
 }
 
-.usecase-tab.is-active span {
+.usecase-tab.is-active .usecase-tab-text span {
   color: var(--cyan-bright);
 }
 
-.usecase-tab.is-active strong {
+.usecase-tab.is-active .usecase-tab-text strong {
   color: #fff;
+}
+
+.usecase-tab.is-active .usecase-tab-chevron {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+
+.usecase-panel {
+  order: var(--uc-panel-order, 99);
+  padding: 14px 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: #fbfdff;
 }
 
 .usecase-panel > .web-section {
@@ -2212,6 +2331,164 @@ main:focus {
   border: 0;
   box-shadow: none;
   background: transparent;
+}
+
+@media (min-width: 640px) {
+  .usecase-layout {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .usecase-tab {
+    order: 0;
+    grid-row: 1;
+    align-items: flex-start;
+  }
+
+  .usecase-tab-chevron {
+    display: none;
+  }
+
+  .usecase-panel {
+    order: 0;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: 10px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+}
+
+.usecase-bottom-nav {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.usecase-bottom-pills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.usecase-pill-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 6px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink-soft);
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.usecase-pill-btn span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--blue);
+}
+
+.usecase-pill-btn small {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.usecase-pill-btn.is-active {
+  background: var(--navy-2);
+  border-color: var(--navy-2);
+  color: #fff;
+}
+
+.usecase-pill-btn.is-active span {
+  color: var(--cyan-bright);
+}
+
+.usecase-bottom-arrows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.usecase-step-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-tint);
+  color: var(--navy-2);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.usecase-step-btn:hover {
+  border-color: var(--blue);
+  background: #e6f1fb;
+}
+
+.usecase-step-btn.is-next {
+  justify-content: space-between;
+  text-align: right;
+  background: #eef6fd;
+  border-color: #bfd9ef;
+}
+
+.usecase-step-btn > span {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--blue);
+  flex: none;
+}
+
+.usecase-step-btn > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.usecase-step-btn small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.usecase-step-btn strong {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.25;
+  color: var(--navy-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (min-width: 640px) {
+  .usecase-bottom-pills {
+    display: none;
+  }
 }
 
 /* ==========================================================================
@@ -3666,11 +3943,17 @@ main:focus {
 }
 
 .dtco-timeline-status {
-  display: flex;
+  display: none;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px;
   margin-bottom: 10px;
+}
+
+@media (min-width: 1024px) {
+  .dtco-timeline-status {
+    display: flex;
+  }
 }
 
 .dtco-timeline-status span {
@@ -3724,11 +4007,43 @@ main:focus {
   background: var(--amber-soft);
 }
 
+.dtco-stage-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
 .dtco-stage-number {
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 800;
   color: var(--blue);
+}
+
+.dtco-stage-status {
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.dtco-stage-status.is-early {
+  background: var(--green);
+}
+
+.dtco-stage-status.is-late {
+  background: var(--amber);
+}
+
+@media (min-width: 1024px) {
+  .dtco-stage-status {
+    display: none;
+  }
 }
 
 .dtco-stage h3 {
