@@ -489,6 +489,42 @@ function FunctionalTimingUseCase() {
   );
 }
 
+function FablessStartSection() {
+  const steps = [
+    ['Select', 'Choose a Custom MS block, critical path set or workload where aging margin is important or uncertain.'],
+    ['Calibrate', 'Use foundry / PDK aging data or measured device data to establish the device-aging model.'],
+    ['Benchmark', 'Compare RELSYM against the incumbent aging assumption across mission profiles, delay degradation and margin.'],
+    ['Integrate', 'Define the handoff into custom simulation, timing signoff, ECO or DFR methodology.'],
+  ];
+
+  return (
+    <SectionFrame
+      className="fab-start"
+      description="Use design data the customer already owns."
+      id="s23"
+      intro="Prove the value on one block, critical path set, or workload using your own design data before a wider rollout."
+      lead="Benchmark RELSYM on one high-value block or reliability question."
+      title="A Practical Way to Start"
+    >
+      <ol className="fab-start-steps">
+        {steps.map(([title, detail], index) => (
+          <li key={title}>
+            <span className="fab-start-number">0{index + 1}</span>
+            <div>
+              <h3>{title}</h3>
+              <p>{detail}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p className="fab-success-criterion">
+        <span>Success criterion</span>
+        Demonstrate materially better workload sensitivity, aging prediction or margin insight on a real customer design.
+      </p>
+    </SectionFrame>
+  );
+}
+
 export default function FablessSections({ id }) {
   const sections = {
     s15: MarginProblem,
@@ -499,6 +535,7 @@ export default function FablessSections({ id }) {
     s20: MissionProfileUseCase,
     s21: CustomMsUseCase,
     s22: FunctionalTimingUseCase,
+    s23: FablessStartSection,
     s24: FablessSummary,
   };
   const Section = sections[id];

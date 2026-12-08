@@ -961,17 +961,21 @@ main:focus {
    ========================================================================== */
 
 .home-section {
-  padding: clamp(36px, 5vw, 68px) 0;
-}
-
-.home-section.is-tinted {
-  background: #fff;
-  border-block: 1px solid var(--line);
+  scroll-margin-top: 130px;
 }
 
 .section-header {
   max-width: 780px;
   margin-bottom: 24px;
+}
+
+.section-header .eyebrow {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.section-header h2 {
+  margin-bottom: 10px;
 }
 
 .section-header p {
@@ -1055,8 +1059,7 @@ main:focus {
   padding: 15px 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  background: #fff;
-  box-shadow: var(--shadow-sm);
+  background: var(--bg);
 }
 
 .overview-fact-badge {
@@ -1089,7 +1092,7 @@ main:focus {
   margin-top: 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  background: #fff;
+  background: var(--bg);
 }
 
 .research-expand summary {
@@ -1155,15 +1158,16 @@ main:focus {
   border: 1px solid var(--line);
   border-top: 3px solid var(--blue);
   border-radius: var(--radius-md);
-  background: #fff;
+  background: var(--bg);
   box-shadow: var(--shadow-sm);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .market-card:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-md);
   border-color: #93c5e6;
+  background: #fff;
 }
 
 .market-card.is-fabless {
@@ -1493,7 +1497,7 @@ main:focus {
   flex-direction: column;
   padding: 20px;
   border-radius: var(--radius-lg);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   background: #fff;
   box-shadow: var(--shadow-sm);
   transition: opacity 0.22s ease, transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
@@ -1662,7 +1666,7 @@ main:focus {
   padding: 12px 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  background: #fff;
+  background: var(--bg);
   color: var(--ink);
   font-family: inherit;
   text-align: left;
@@ -1788,7 +1792,7 @@ main:focus {
 }
 
 .advantage-card {
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-md);
   background: #fff;
   overflow: hidden;
@@ -2194,10 +2198,10 @@ main:focus {
 .usecase-hub {
   scroll-margin-top: 130px;
   padding: 20px 16px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background: #fff;
-  box-shadow: var(--shadow-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
 }
 
 @media (min-width: 768px) {
@@ -2746,16 +2750,7 @@ main:focus {
 .fab-comparison-table tbody th,
 .fab-comparison-table tbody td {
   border-top: 1px solid var(--line);
-  background: #fff;
-}
-
-.fab-comparison-table tbody tr.is-relevant th,
-.fab-comparison-table tbody tr.is-relevant td {
   background: #f2f8fd;
-}
-
-.fab-comparison-table tbody td.is-relsym {
-  background: var(--green-soft);
 }
 
 .fab-comparison-table tbody td.is-result {
@@ -2836,10 +2831,6 @@ main:focus {
     text-transform: uppercase;
     color: var(--muted);
     margin-bottom: 4px;
-  }
-
-  .fab-comparison-table tbody td.is-empirical {
-    background: var(--amber-soft);
   }
 
   .fab-comparison-table tbody td.is-empirical::before {
@@ -4813,22 +4804,33 @@ main:focus {
    ========================================================================== */
 
 .about-page {
-  padding: 24px 0 64px;
+  padding: 20px 0 56px;
   display: grid;
-  gap: 24px;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .about-page {
+    padding: 28px 0 72px;
+    gap: 26px;
+  }
+}
+
+.about-page > section {
+  scroll-margin-top: 130px;
 }
 
 .about-overview {
-  padding: 20px 18px;
+  padding: 20px 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background: #fff;
+  background: var(--surface);
   box-shadow: var(--shadow-sm);
 }
 
 @media (min-width: 768px) {
   .about-overview {
-    padding: 32px;
+    padding: clamp(26px, 3.5vw, 40px);
   }
 }
 
@@ -4894,10 +4896,10 @@ main:focus {
   display: grid;
   grid-template-columns: 1fr;
   gap: 22px;
-  padding: 22px 18px;
+  padding: 20px 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background: #fff;
+  background: var(--surface);
   box-shadow: var(--shadow-sm);
 }
 
@@ -4905,7 +4907,7 @@ main:focus {
   .founder-section {
     grid-template-columns: 280px 1fr;
     gap: 36px;
-    padding: 32px;
+    padding: clamp(26px, 3.5vw, 40px);
   }
 }
 
@@ -5001,16 +5003,16 @@ main:focus {
 }
 
 .advisor-section {
-  padding: 22px 18px;
+  padding: 20px 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background: #fff;
+  background: var(--surface);
   box-shadow: var(--shadow-sm);
 }
 
 @media (min-width: 768px) {
   .advisor-section {
-    padding: 32px;
+    padding: clamp(26px, 3.5vw, 40px);
   }
 }
 
